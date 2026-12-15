@@ -60,3 +60,21 @@ The proof map and equation index use the revised page numbers.
 
 SHA256  manuscript/main3.tex  5b49bf527a4b3861a6f4130f009c871f818b23d5bb27e7122503929d3b1d654e
 SHA256  manuscript/spectral-edge.pdf  176167e097988c08080946297a7183311f20acf571d00b30b8fb6547b324bd11
+
+Manuscript revision: comparison on the finite star (2026-12-15)
+
+The preceding pair of hashes refers to commit 43ce205. This revision
+uses continuous tests for the atom at zero, a fixed-regularization
+half-moment in Lemma 8, and the local weight vectors in Section 7.
+In (7.14) the three signed terms are kept until the expectation is taken.
+Lean sources, toolchain and dependency pins are unchanged from the
+audited commit 354bec1. No new Lean run is claimed for this revision.
+
+TeX: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main3.tex
+The Overleaf and GitHub source trees were compiled locally. All 24
+pages rendered identically (pdftoppm -scale-to 890 -png). No undefined
+references, unresolved citations or overfull boxes. One underfull line
+in the bibliography.
+
+SHA256  manuscript/main3.tex  e89cc43d7708c495f8449db688b5a120fbfc0bc4dc2dbd42e325cbc684318dbd
+SHA256  manuscript/spectral-edge.pdf  be93783ef0d34abc50da8d9f9892aa3674af05bfdb7070ee23a00b798f8711e2

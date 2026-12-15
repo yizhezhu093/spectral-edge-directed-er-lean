@@ -190,13 +190,14 @@ the support. More precisely,
 To prove \eqref{eq:zero-atom-lower-bound}, let $Z_n$ count the zero rows of $A_n$. The row indicators
 are independent, each with mean $(1-d/n)^n$, so
 $Z_n/n\to e^{-d}$ in probability. In the expansion of $\det(zI-A_n)$,
-each zero row contributes a factor $z$. Hence
+each zero row contributes a factor $z$. Thus for each $k\ge1$,
 \[
- \mu_{A_n}(\{0\})\ge \frac{Z_n}{n}.
+ \int\varphi_k\,\dd\mu_{A_n}\ge Z_n/n,
+ \qquad \varphi_k(z)=(1-k|z|)_+.
 \]
-Choose a subsequence along which, almost surely, $Z_n/n\to e^{-d}$ and
-$\mu_{A_n}$ converges weakly to $\mu_d$. Applying the Portmanteau theorem
-to the closed set $\{0\}$ gives \eqref{eq:zero-atom-lower-bound}.
+By weak convergence in probability, $\int\varphi_k\,\dd\mu_d\ge e^{-d}$.
+Since $\varphi_k\downarrow\mathbf 1_{\{0\}}$, dominated convergence gives
+\eqref{eq:zero-atom-lower-bound}.
 We have therefore established the support inclusions
 \begin{equation}\label{eq:support-inclusions}
  \{0\}\cup\{z:|z|=\sqrt d\}
@@ -850,14 +851,15 @@ For $0<r_1<r_2$, evaluate the sums $U_\eta,V_\eta$ at $r_1$ and write
 \[
  p_o=\frac{r_1^2}{r_1^2+U_\eta V_\eta}.
 \]
-This is the weight of the edge joining the two copies of the root in
-Section~\ref{sec:full-support}, and $\E p_o=F_\eta(r_1)$. By
-\eqref{def:U}--\eqref{def:V} and $X_\eta\le1/\eta$,
+By \eqref{eq:radial-cdf}, $\E p_o=F_\eta(r_1)$. For fixed $\eta>0$,
+subadditivity of the square root and independence give
 \[
- \E p_o^{-1}
- =1+\frac{\E U_\eta\,\E V_\eta}{r_1^2}
- \le 1+\frac{(\eta+d/\eta)^2}{r_1^2}<\infty.
+ \E p_o^{-1/2}
+ \le 1+\frac{\E\sqrt{U_\eta}\,\E\sqrt{V_\eta}}{r_1}
+ \le 1+\frac{(\sqrt\eta+d/\sqrt\eta)^2}{r_1}<\infty.
 \]
+Indeed, in \eqref{def:U}--\eqref{def:V} the expected number of terms in
+each sum is $d$ and each message is at most $1/\eta$.
 For $0<t<1/2$, put $p_o(t)=p_o+t(1-p_o)$. Taking $\alpha=1/2$ in
 \eqref{eq:pair-loss} and substituting
 $\E p_o(t)=F_\eta(r_1)+t[1-F_\eta(r_1)]$ gives
@@ -1353,53 +1355,52 @@ Recall from \eqref{eq:radial-cdf} and \eqref{eq:representation_of_X} that
 \end{equation}
 The fraction in the expectation increases with $r$ if we hold $U_\eta,V_\eta$
 fixed. However, both sums depend on $r$ through the messages in
-\eqref{def:U}--\eqref{def:V}. We will instead compare two fractional matchings.
+\eqref{def:U}--\eqref{def:V}. We compare the two radii by viewing the
+fraction in \eqref{eq:squared-radius-identities} as an edge weight.
 
-\emph{A perfect matching from the diagonal shift.}
-In the doubled tree of Section~\ref{sec:recursion}, an ordinary edge
-$u-v'$ represents $u\to v$. The diagonal shift $-rI$ gives a pair edge
-$v-v'$ for each $v\in V$. Thus
-\[
- M_0=\bigl\{\{v,v'\}:v\in V\bigr\}
-\]
-is a perfect matching: every vertex of the doubled tree belongs to exactly
-one pair edge. A \emph{fractional matching} assigns a nonnegative weight
-$w_e$ to each edge so that $\sum_{e\ni v}w_e\le1$ at every vertex $v$.
-We call $1-\sum_{e\ni v}w_e$ the unused weight at $v$.
+\emph{A fractional matching at the root.}
+Recall the two copies of each vertex in \eqref{eq:finite-hermitization}.
+We consider only the star at $o$. Its edges are the \emph{pair edge}
+$e_0=o-o'$ coming from $-rI$ and the \emph{ordinary edges} $o-v'$
+coming from the directed edges $o\to v$. The star is finite almost surely.
+A fractional matching on this star assigns a weight $w_e\ge0$ to each edge
+so that $\sum_{e\ni o}w_e\le1$. This is the only constraint to check,
+since every other vertex of the star is a leaf. We include the unused
+weight $m=1-\sum_{e\ni o}w_e$ as a coordinate of $w$.
 
-\emph{A fractional matching from the resolvent.}
 At the root $o$, multiply $X_\eta^{-1}=U_\eta+r^2/V_\eta$ by $X_\eta$
 and expand $U_\eta$ using \eqref{def:U}. We obtain
 \[
  1=\underbrace{\eta X_\eta}_{\text{unused}}
-   +\underbrace{\sum_{o\to w}X_\eta X_{\eta,w}^+}_{\text{ordinary edges}}
+   +\underbrace{\sum_{o\to v}X_\eta X_{\eta,v}^+}_{\text{ordinary edges}}
    +\underbrace{\frac{r^2 X_\eta}{V_\eta}}_{\text{pair edge}}.
 \]
-Assign $X_\eta X_{\eta,w}^+$ to each ordinary edge $o-w'$ and denote the
-weight of the pair edge $e_0=o-o'$ by $p_o$. By \eqref{eq:squared-radius-identities},
+Assign $X_\eta X_{\eta,v}^+$ to each ordinary edge $o-v'$ and denote the
+weight of $e_0$ by $p_o$. By \eqref{eq:squared-radius-identities},
 \begin{equation}\label{eq:optimal-pair-mean}
  p_o=\frac{r^2 X_\eta}{V_\eta}
      =\frac{r^2}{r^2+U_\eta V_\eta},
  \qquad
  \E p_o=\E\!\left[\frac{r^2}{r^2+U_\eta V_\eta}\right]=F_\eta(r).
 \end{equation}
-At $o'$ the roles of $U_\eta$ and $V_\eta$ are reversed, so both endpoints
-give $e_0$ the same weight. Lemma~\ref{lem:resolvent-weights} verifies
-the same consistency on ordinary edges. Thus $F_\eta(r)$ is the mean
-weight of the pair edge at the root.
+In particular, the quantity we want to compare at the two radii is
+the mean weight of a single edge.
 
-\emph{Moving toward the perfect matching.}
-Let $w$ be the fractional matching at $r_1$. Write $\mathbf 1_{M_0}$ for
-the matching with weight one on pair edges and zero elsewhere.
-For $0<t<1/2$, define a \emph{trial matching} by the convex combination
+\emph{Moving weight to the pair edge.}
+Let $w$ denote the weights at $r_1$. The matching consisting of $e_0$
+alone has weight one on $e_0$ and zero in every other coordinate,
+including the unused weight. Denote its vector by $\mathbf 1_{e_0}$.
+For $0<t<1/2$ consider the trial matching
 \[
- w(t)=(1-t)w+t\mathbf 1_{M_0}.
+ w(t)=(1-t)w+t\mathbf 1_{e_0}.
 \]
-Since exactly one pair edge meets each vertex $v$, we have
-$\sum_{e\ni v}w_e(t)=(1-t)\sum_{e\ni v}w_e+t\le1$.
-At each vertex we take a fraction $t$ of every ordinary edge weight and
-of the unused weight. All of it goes to the pair edge. Both endpoints of
-$e_0$ thus give it the new weight $p_o(t)=p_o+t(1-p_o)$. By \eqref{eq:optimal-pair-mean},
+This operation takes a fraction $t$ of each ordinary edge weight and of
+the unused weight. The amount released is
+\[
+ t\left(m+\sum_{\substack{e\ni o\\e\ne e_0}}w_e\right)=t(1-p_o).
+\]
+We add exactly this amount to $e_0$, so the coordinates still sum to one.
+Writing $p_o(t)=p_o+t(1-p_o)$, we obtain from \eqref{eq:optimal-pair-mean}
 \[
  \E p_o(t)-F_\eta(r_1)=t[1-F_\eta(r_1)].
 \]
@@ -1417,25 +1418,24 @@ small $\eta$. Thus the gain dominates the error for small $t$.
 
 \subsubsection*{Three lemmas for the comparison.}\label{sec:weights}
 
-Write $\beta_e$ for the squared modulus of the matrix entry on $e$:
-$\beta_e=r^2$ for $e\in M_0$ and $\beta_e=1$ otherwise. For an edge $e$
-incident to $o$, let $x_e,y_e$ be the messages at $o$ and at the other
-endpoint, respectively, after deleting $e$. For $e=o-w'$ we have
+For $e\ni o$, let $\beta_e$ be the squared modulus of the corresponding
+matrix entry in \eqref{eq:finite-hermitization}. Thus $\beta_{e_0}=r^2$
+and $\beta_e=1$ for an ordinary edge. Denote by $x_e,y_e$ the messages
+at $o$ and at the opposite endpoint, respectively, with $e$ deleted.
+For $e=o-v'$ we have
 \[
- y_e=X_{\eta,w}^+,\qquad
+ y_e=X_{\eta,v}^+,\qquad
  x_e=\frac{V_\eta}{r^2+(U_\eta-y_e)V_\eta},
 \]
 whereas deleting $e_0$ gives $x_{e_0}=1/U_\eta$ and $y_{e_0}=1/V_\eta$.
 
-\begin{lemma}[The resolvent matching]\label{lem:resolvent-weights}
-The resolvent weights form a fractional matching on the doubled tree.
-At $o$ the unused weight $m=\eta X_\eta$ and the edge weights
-$w_e=\beta_e X_\eta y_e$ satisfy
+\begin{lemma}[The weights at the root]\label{lem:resolvent-weights}
+Fix $r,\eta>0$. Almost surely, the unused weight $m=\eta X_\eta$ and
+the edge weights $w_e=\beta_e X_\eta y_e$ are positive and satisfy
 \begin{equation}\label{eq:feasible-field}
  m+\sum_{e\ni o}w_e=1,\qquad w_{e_0}=p_o.
 \end{equation}
-Write $Y_e$ for the message at the opposite endpoint with $e$ restored.
-Then
+Put $Y_e=y_e(1-w_e)$. Then
 \begin{equation}\label{eq:resolvent-field}
  X_\eta=\frac{x_e}{1+\beta_e x_e y_e},\qquad
  Y_e=\frac{y_e}{1+\beta_e x_e y_e},\qquad
@@ -1447,8 +1447,7 @@ In particular $w_e$ is symmetric in $x_e,y_e$, and
 \end{equation}
 \end{lemma}
 
-For the matching at $r_1$, the convex combination with $\mathbf 1_{M_0}$
-has the following coordinates at $o$:
+At $r_1$, the coordinates of $w(t)=(1-t)w+t\mathbf 1_{e_0}$ are
 \begin{equation}\label{eq:support-variation}
  p_o(t)=p_o+t(1-p_o),\qquad
  w_e(t)=(1-t)w_e\quad(e\ne e_0),\qquad m(t)=(1-t)m.
@@ -1484,34 +1483,35 @@ $\alpha\in(0,1)$ and $\eta_0>0$ such that
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
 Fix $0\le a<b<\sqrt d$ and choose continuity points
 $a<r_1<r_2<b$ of $F$ as above.
-Apply Lemma~\ref{lem:small-positive-moment} at $r_1$ and take
-$\alpha,\eta_0$ as in \eqref{eq:small-positive-moment}. Since
-$t^2\le t^{1+\alpha}$ for $0<t<1$, the right hand side of
-\eqref{eq:pair-loss} is at most $Ct^{1+\alpha}$ for $0<\eta<\eta_0$, where
-$C=2+\alpha^{-1}\sup_{0<\eta<\eta_0}\E p_o^{-\alpha}<\infty$.
-By \eqref{eq:optimal-pair-mean} and \eqref{eq:support-variation},
+By Lemma~\ref{lem:small-positive-moment} at $r_1$, there exist
+$\alpha\in(0,1)$ and $B,\eta_0>0$ such that $\E p_o^{-\alpha}\le B$
+for $0<\eta<\eta_0$. Since
 \[
- \E p_o(t)=F_\eta(r_1)+t[1-F_\eta(r_1)].
+ \E p_o(t)=F_\eta(r_1)+t[1-F_\eta(r_1)]
 \]
-Substituting the formula for $\E p_o(t)$ into \eqref{eq:pair-loss}
-gives, for $0<\eta<\eta_0$ and $0<t<1/2$,
+by \eqref{eq:optimal-pair-mean} and \eqref{eq:support-variation},
+Lemma~\ref{lem:pair-loss} gives, for $0<t<1/2$ and $0<\eta<\eta_0$,
 \begin{equation}\label{eq:annulus-gain-cost}
- 2\log(r_2/r_1)\bigl[F_\eta(r_2)-F_\eta(r_1)\bigr]
- \ge 2\log(r_2/r_1)\,t\bigl[1-F_\eta(r_1)\bigr]-Ct^{1+\alpha}.
+\begin{aligned}
+ &2\log(r_2/r_1)\bigl[F_\eta(r_2)-F_\eta(r_1)\bigr]\\
+ &\qquad\ge t\left[2\log(r_2/r_1)\bigl[1-F_\eta(r_1)\bigr]
+                    -2t-\frac{B}{\alpha}t^\alpha\right].
+\end{aligned}
 \end{equation}
-The constant $C$ is independent of $\eta$, so we can first fix $t$
-and let $\eta\downarrow0$. At the two continuity points,
-$F_\eta(r_i)\to F(r_i)$ by \eqref{eq:cdf-limit}. We obtain
+By \eqref{eq:radial-gap} and \eqref{eq:cdf-limit}, $1-F(r_1)>0$.
+Since $B$ is independent of $\eta$, we may fix $0<t<1/2$ so small that
 \[
- F(r_2)-F(r_1)\ge
- t\left[1-F(r_1)-\frac{Ct^\alpha}{2\log(r_2/r_1)}\right].
+ 2t+\frac{B}{\alpha}t^\alpha
+ <2\log(r_2/r_1)\bigl[1-F(r_1)\bigr].
 \]
-Since $1-F(r_1)>0$ by \eqref{eq:radial-gap} and \eqref{eq:cdf-limit}, we may choose
-$0<t<1/2$ so small that
+Keeping this $t$ fixed, let $\eta\downarrow0$ in \eqref{eq:annulus-gain-cost}.
+By continuity of $F$ at $r_1,r_2$ and \eqref{eq:cdf-limit},
 \[
- \frac{Ct^\alpha}{2\log(r_2/r_1)}\le\frac{1-F(r_1)}2.
+ 2\log(r_2/r_1)\bigl[F(r_2)-F(r_1)\bigr]
+ \ge t\left[2\log(r_2/r_1)\bigl[1-F(r_1)\bigr]
+                 -2t-\frac{B}{\alpha}t^\alpha\right]>0.
 \]
-It follows that $F(r_2)-F(r_1)\ge t[1-F(r_1)]/2>0$.
+Hence $F(r_2)>F(r_1)$.
 The annulus $\{z:r_1<|z|\le r_2\}$ lies in $\{z:a<|z|<b\}$,
 which proves~\eqref{eq:no-annular-gaps}.
 
@@ -1529,41 +1529,47 @@ $|z|=\sqrt d$. The reverse inclusion is \eqref{eq:outer-containment}.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:resolvent-weights}]
-We first check that the recursion gives compatible messages at all
-vertices of the doubled tree. For an edge $e$ incident to $v$, let
-$x_{v,e}$ be the message at $v$ with $e$ deleted. The recursion reads
+By Proposition~\ref{prop:recursion}, all the branch messages are positive.
+For an ordinary edge $e=o-v'$, $U_\eta-y_e\ge\eta$, so $x_e>0$ as well.
+For the pair edge, $y_{e_0}=1/V_\eta$, whence
 \[
- x_{v,e}^{-1}=\eta+\sum_{\substack{f=vu\\ f\ne e}}\beta_f x_{u,f}.
+ w_{e_0}=\frac{r^2X_\eta}{V_\eta}=p_o.
 \]
-To see the connection with \eqref{eq:finite-message}, delete $o-o'$.
-Only ordinary branches remain, so the messages at $o,o'$ are $1/U_\eta$
-and $1/V_\eta$. Restoring the pair adds $r^2/V_\eta$ to the reciprocal
-at $o$, giving $X_\eta^{-1}=U_\eta+r^2/V_\eta$. The same calculation in
-a branch with its parent edge removed gives \eqref{eq:finite-message}.
+The ordinary edge weights sum to $X_\eta(U_\eta-\eta)$. Adding the
+unused weight and the pair weight gives
+\[
+ \eta X_\eta+X_\eta(U_\eta-\eta)+p_o
+ =X_\eta\left(U_\eta+\frac{r^2}{V_\eta}\right)=1,
+\]
+which proves \eqref{eq:feasible-field}. In particular, every coordinate
+lies in $(0,1)$, even if there are no ordinary edges.
 
-Proposition~\ref{prop:recursion} supplies the messages from children to
-parents on all ordinary edges. At the root pair we can now compute the
-messages in the reverse direction by omitting each child's contribution
-in turn. Repeating this calculation one generation at a time determines
-the messages in both directions on every edge, using only finite sums.
-
-With all edges present, write $X_v^{-1}=\eta+\sum_{e=vu}\beta_e x_{u,e}$.
-In particular $X_o=X_\eta$. For $e=vu$, restoring the edge gives
+To verify \eqref{eq:resolvent-field}, note that deleting an ordinary
+edge removes $y_e$ from $U_\eta$, whereas deleting the pair edge removes
+$r^2/V_\eta$ from $X_\eta^{-1}$. Thus
 \[
- X_v^{-1}=x_{v,e}^{-1}+\beta_e x_{u,e},\qquad
- X_u^{-1}=x_{u,e}^{-1}+\beta_e x_{v,e}.
+ x_e^{-1}=
+ \begin{cases}
+ U_\eta-y_e+r^2/V_\eta,&e\ne e_0,\\
+ U_\eta,&e=e_0.
+ \end{cases}
 \]
-It follows that the two endpoints assign the same weight to $e$:
+In both cases $X_\eta^{-1}=x_e^{-1}+\beta_e y_e$. Therefore
 \[
- w_e=\beta_e X_v x_{u,e}
- =\frac{\beta_e x_{v,e}x_{u,e}}{1+\beta_e x_{v,e}x_{u,e}}
- =\beta_e X_u x_{v,e}.
+ X_\eta=\frac{x_e}{1+\beta_e x_e y_e},
+ \qquad w_e=\beta_e X_\eta y_e
+ =\frac{\beta_e x_e y_e}{1+\beta_e x_e y_e}.
 \]
-Multiplying the identity for $X_v^{-1}$ by $X_v$ now gives
-$\eta X_v+\sum_{e\ni v}w_e=1$ at every $v$. Thus $w$ is a fractional
-matching. At $v=o$ we have $x_{v,e}=x_e$, $x_{u,e}=y_e$ and $X_u=Y_e$,
-which gives \eqref{eq:feasible-field} and \eqref{eq:resolvent-field}.
-Using $1-w_e=(1+\beta_e x_e y_e)^{-1}$ gives \eqref{eq:edge-occupancy-identities}.
+It follows that
+\[
+ Y_e=y_e(1-w_e)=\frac{y_e}{1+\beta_e x_e y_e},
+ \qquad Y_e^{-1}=y_e^{-1}+\beta_e x_e.
+\]
+Thus $Y_e$ is the message at the opposite endpoint with $e$ restored.
+For instance, $Y_{e_0}=U_\eta/(r^2+U_\eta V_\eta)$.
+The common denominator gives $X_\eta/Y_e=x_e/y_e$, and multiplying
+$w_e=\beta_e X_\eta y_e$ by $1-w_e$ proves the other identity
+in \eqref{eq:edge-occupancy-identities}.
 \end{proof}
 
 \emph{Exchanging the endpoints of an edge.}
@@ -1608,22 +1614,18 @@ $(1/U_\eta(r_i))_{i=1,2}$ and $(1/V_\eta(r_i))_{i=1,2}$.
 All these conclusions also hold at a single radius.
 
 \begin{proof}[Proof of Lemma~\ref{lem:pair-loss}]
-Let $w^{(1)}$ and $w^{(2)}$ be the resolvent matchings at $r_1$ and
-$r_2$ on the same doubled tree. Recall that the trial matching is
-$w(t)=(1-t)w^{(1)}+t\mathbf 1_{M_0}$. We will compare the mean weights
-of the root pair edge,
-\[
- \E w_{e_0}(t)=\E p_o(t)
- \qquad\text{and}\qquad
- \E w^{(2)}_{e_0}=F_\eta(r_2),
-\]
-by estimating the cost of moving from $w^{(1)}$ to $w(t)$ at the smaller
-radius $r_1$.
+Evaluate the weights at $r_1$ and $r_2$ on the same tree and denote
+the resulting vectors by $w^{(1)}$ and $w^{(2)}$. The trial vector
+$w(t)=(1-t)w^{(1)}+t\mathbf 1_{e_0}$ has the same index set: one
+coordinate for each edge incident to $o$ and one for the unused weight.
+All three vectors have positive entries summing to one. We first compare
+them for a fixed realization of the tree. We then use
+\eqref{eq:support-poisson-selection} to cancel the first-order terms
+in expectation.
 
 \emph{How the radius enters the comparison.}
-We only need the weights at $o$. For any matching $w$, include the
-unused weight $m=1-\sum_{e\ni o}w_e$ as a coordinate, so that the
-coordinates sum to one. When all coordinates are positive, define
+For positive weights $w$ at the root with $m+\sum_{e\ni o} w_e=1$
+and $m>0$, define
 \[
  h(x)=(1-x)\log(1-x)-x\log x,\qquad
  H_r(w)=\frac12\sum_{e\ni o}\bigl[h(w_e)+w_e\log\beta_e\bigr]
@@ -1634,7 +1636,7 @@ $\beta_{e_0}=r^2$ depends on $r$. Hence for \emph{fixed} $w$,
 \[
  H_{r_2}(w)-H_{r_1}(w)=w_{e_0}\log(r_2/r_1).
 \]
-Thus increasing the radius favors matchings with more weight on $M_0$.
+Thus increasing the radius favors assignments with more weight on $e_0$.
 Second, $h'(x)=-2-\log(x(1-x))$. At a resolvent matching the product
 $w_e(1-w_e)$ is given by \eqref{eq:edge-occupancy-identities}, which
 will allow us to cancel the first-order terms in expectation.
@@ -1689,23 +1691,16 @@ $\nabla H_r(w)\cdot(q-w)$. The coefficient of $q_e-w_e$ becomes
 by \eqref{eq:edge-occupancy-identities}. Thus
 \begin{equation}\label{eq:local-comparison}
  H_r(q)-H_r(w)+D(w,q)
- =\frac12\sum_{e\ni o}(q_e-w_e)\log\frac{x_e}{y_e}.
+ =\frac12\sum_{e\ni o}(q_e-w_e)\log\frac{x_e}{y_e}
+ =:\Phi_r(w,q).
 \end{equation}
+Here the messages in the sum are evaluated at $r$, the radius of $w$.
+The vector $q$ need not satisfy the recursion at $r$.
 
-At $r_1$ we compare $w^{(1)}$ with both $w^{(2)}$ and $w(t)$.
-At $r_2$ we compare $w^{(2)}$ with $w(t)$. In all three applications
-of \eqref{eq:local-comparison}, exchanging
-the endpoint vectors $\mathbf x_e,\mathbf y_e$ leaves $q_e-w_e$
-unchanged: the resolvent weights are symmetric by
-\eqref{eq:resolvent-field}, and the trial weight on an ordinary edge is
-$(1-t)w^{(1)}_e$. On the pair edge the trial weight is $(1-t)p_o+t$,
-also symmetric. In contrast, $\log(x_e/y_e)$
-changes sign. By \eqref{eq:support-poisson-selection} and the symmetry
-on the pair edge, the right hand side of \eqref{eq:local-comparison}
-has mean zero.
-
-To check integrability, note that $|q_e-w_e|\le1$ and, with $N$
-the outgoing child count,
+We will use \eqref{eq:local-comparison} for three changes of weights:
+from $w^{(1)}$ to $w^{(2)}$, from $w^{(2)}$ to $w(t)$, and from
+$w^{(1)}$ to $w(t)$. In each case $\Phi_r(w,q)$ is integrable.
+Indeed, $|q_e-w_e|\le1$ and, with $N$ the outgoing child count,
 \begin{equation}\label{eq:resolvent-log-bounds}
  \frac{\eta}{\eta^2+N+r^2}\le X_\eta\le\frac1\eta,
  \qquad \eta\le U_\eta\le\eta+N/\eta.
@@ -1717,37 +1712,32 @@ For ordinary edges apply \eqref{eq:support-poisson-selection}
 to $|\log(x_e/y_e)|$; for the pair edge use
 $x_{e_0}/y_{e_0}=V_\eta/U_\eta$.
 
-\emph{Comparing the matchings in expectation.}
-For fixed $r,\eta$, $|H_r(w)|$ is bounded
-by a constant times $1+N$, since $h$ and $m\log(m/\eta)$ are bounded
-on $(0,1)$. Taking expectations in \eqref{eq:local-comparison} gives
+\emph{Comparing the three vectors at the root.}
+At a fixed realization of the tree, the dependence of $H_r$ on $r$ gives
 \[
- \begin{aligned}
- \E H_{r_1}(w^{(1)})-\E H_{r_1}(w^{(2)})
-   &=\E D(w^{(1)},w^{(2)})\ge0,\\
- \E H_{r_2}(w^{(2)})-\E H_{r_2}(w(t))
-   &=\E D(w^{(2)},w(t))\ge0,\\
- \E H_{r_1}(w^{(1)})-\E H_{r_1}(w(t))
-   &=\E D(w^{(1)},w(t)).
- \end{aligned}
+\begin{aligned}
+ &\log(r_2/r_1)\bigl[p_o(t)-w^{(2)}_{e_0}\bigr]\\
+ &\quad=H_{r_2}(w(t))-H_{r_2}(w^{(2)})
+       +H_{r_1}(w^{(2)})-H_{r_1}(w(t)).
+\end{aligned}
 \]
-The first two comparisons hold in expectation, not necessarily on each
-realization of the tree. To see how they control the pair weight,
-recall that increasing $r$ from $r_1$ to $r_2$ adds
-$w_{e_0}\log(r_2/r_1)$ to $H_r(w)$ for fixed $w$. Subtracting this
-increase for $w^{(2)}$ from the increase for $w(t)$ and taking
-expectations gives
+To apply \eqref{eq:local-comparison} at $r_1$, write the last difference as
+\[
+ \bigl[H_{r_1}(w^{(2)})-H_{r_1}(w^{(1)})\bigr]
+ -\bigl[H_{r_1}(w(t))-H_{r_1}(w^{(1)})\bigr].
+\]
+Substituting \eqref{eq:local-comparison} for the three differences yields
 \begin{equation}\label{eq:three-weights}
- \begin{aligned}
- &\log(r_2/r_1)\bigl[\E p_o(t)-F_\eta(r_2)\bigr]\\
- &\quad=\E H_{r_2}(w(t))-\E H_{r_2}(w^{(2)})
-          +\E H_{r_1}(w^{(2)})-\E H_{r_1}(w(t))\\
- &\quad=\E D(w^{(1)},w(t))-\E D(w^{(1)},w^{(2)})-\E D(w^{(2)},w(t))\\
- &\quad\le \E D(w^{(1)},w(t)).
- \end{aligned}
+\begin{aligned}
+ &\log(r_2/r_1)\bigl[p_o(t)-w^{(2)}_{e_0}\bigr]\\
+ &\quad=\Phi_{r_1}(w^{(1)},w^{(2)})+\Phi_{r_2}(w^{(2)},w(t))
+          -\Phi_{r_1}(w^{(1)},w(t))\\
+ &\qquad+D(w^{(1)},w(t))-D(w^{(1)},w^{(2)})-D(w^{(2)},w(t)).
+\end{aligned}
 \end{equation}
-We are left with the cost of changing the matching at $r_1$ to the
-trial matching.
+By \eqref{eq:tangent-gap}, the last two terms are nonpositive.
+We may discard them for each realization of the tree. We still have
+to bound $D(w^{(1)},w(t))$ and account for the three first-order terms.
 
 \emph{Bounding the cost at $r_1$.}
 As shown above, for a change from $x$ to $y$ the tangent error for
@@ -1773,14 +1763,49 @@ For $0<\alpha<1$ and $z\ge0$, subadditivity gives
 \]
 With $z=t/p_o$ we obtain $t\log(1+t/p_o)\le
 t^{1+\alpha}p_o^{-\alpha}/\alpha$.
-In $H_r$, the pair edge has coefficient $1/2$, and the remaining
-coordinates have coefficients at most one and sum to $1-p_o$ in $w^{(1)}$.
-Consequently,
+In $H_r$ each edge has coefficient $1/2$, while the unused weight
+has coefficient one. Thus
 \[
- D(w^{(1)},w(t))\le(1-p_o)t^2+\frac{t^{1+\alpha}}{2\alpha}p_o^{-\alpha}.
+\begin{aligned}
+ D(w^{(1)},w(t))
+ &\le \left(m+\frac12\sum_{\substack{e\ni o\\ e\ne e_0}}w^{(1)}_e\right)t^2
+       +\frac{t^{1+\alpha}}{2\alpha}p_o^{-\alpha}\\
+ &\le t^2+\frac{t^{1+\alpha}}{2\alpha}p_o^{-\alpha},
+\end{aligned}
 \]
-Taking expectations, using $1-p_o\le1$ and multiplying
-\eqref{eq:three-weights} by two gives \eqref{eq:pair-loss}.
+where $m$ is the unused weight at $r_1$ and the last inequality follows
+from \eqref{eq:feasible-field}.
+
+\emph{Cancellation in expectation.}
+In each of the three terms $\Phi_r(w,q)$ in \eqref{eq:three-weights},
+exchanging the two endpoint vectors $\mathbf x_e,\mathbf y_e$ leaves
+$q_e-w_e$ unchanged. Indeed, the resolvent weights are symmetric by
+\eqref{eq:resolvent-field}. By \eqref{eq:support-variation} the trial
+weight is $(1-t)w^{(1)}_e$ on an ordinary edge and $(1-t)p_o+t$ on
+the pair edge, so it too is symmetric. On the other hand,
+$\log(x_e/y_e)$ changes sign. Applying \eqref{eq:support-poisson-selection}
+to the ordinary edges and exchanging $U_\eta$ and $V_\eta$ at both
+radii for the pair edge gives
+\[
+ \E\Phi_{r_1}(w^{(1)},w^{(2)})
+ =\E\Phi_{r_2}(w^{(2)},w(t))
+ =\E\Phi_{r_1}(w^{(1)},w(t))=0.
+\]
+This cancellation need not hold on a given tree. For fixed $\eta>0$,
+the cost bound is integrable: by subadditivity, independence and
+\eqref{eq:resolvent-log-bounds} at $r_1$,
+\[
+ \E p_o^{-\alpha}
+ \le 1+r_1^{-2\alpha}(\E U_\eta^\alpha)^2
+ \le 1+r_1^{-2\alpha}(\eta^\alpha+d\eta^{-\alpha})^2<\infty.
+\]
+Taking expectations in the upper bound obtained from \eqref{eq:three-weights}
+and using $\E w^{(2)}_{e_0}=F_\eta(r_2)$ gives
+\[
+ \log(r_2/r_1)\bigl[\E p_o(t)-F_\eta(r_2)\bigr]
+ \le t^2+\frac{t^{1+\alpha}}{2\alpha}\E p_o^{-\alpha}.
+\]
+Multiplying by two proves \eqref{eq:pair-loss}.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:small-positive-moment}]
@@ -1929,37 +1954,44 @@ Taking expectations in \eqref{eq:feasible-field} on that event gives
  1\le\Prob(X_\eta>1)+\eta+
  \E\sum_{e\ni o}w_e\mathbf1_{\{X_\eta\le1\}}.
 \]
-For each incident edge, $w_e=\beta_e X_\eta y_e$ gives
+We bound the last expectation by counting each edge from both ends.
+For a fixed edge, \eqref{eq:resolvent-field} gives
+$w_e=\beta_e X_\eta y_e=\beta_e Y_e x_e$. Hence
 \[
+\begin{aligned}
  w_e\mathbf1_{\{X_\eta\le1\}}
- \le\beta_e y_e\mathbf1_{\{y_e\le1\}}+w_e\mathbf1_{\{y_e>1\}} .
+ &\le\beta_e y_e\mathbf1_{\{y_e\le1\}}+w_e\mathbf1_{\{y_e>1\}},\\
+ w_e\mathbf1_{\{Y_e\le1\}}
+ &\le\beta_e x_e\mathbf1_{\{x_e\le1\}}+w_e\mathbf1_{\{x_e>1\}}.
+\end{aligned}
 \]
-
-By \eqref{eq:support-poisson-selection} and the symmetry of the pair edge,
-$\E\sum_{e\ni o} w_e\mathbf1_{\{y_e>1\}}=\E\sum_{e\ni o} w_e\mathbf1_{\{x_e>1\}}$.
-Since $w_e\le1$,
+Since $w_e\le1$, the last terms on the right satisfy
 \[
  w_e\bigl(\mathbf1_{\{x_e>1\}}+\mathbf1_{\{y_e>1\}}\bigr)
- \le w_e+\mathbf1_{\{x_e>1,\,y_e>1\}} .
+ \le w_e+\mathbf1_{\{x_e>1,\,y_e>1\}}.
 \]
-Sum over the incident edges and use $\sum_{e\ni o}w_e\le1$. For the pair
-edge $x_e=1/U_\eta$, $y_e=1/V_\eta$ are independent. For the ordinary
-edges, \eqref{eq:support-poisson-selection} gives the same computation
-with two independent copies of $X_\eta$ and a factor $d$. Thus
+Exchanging $x_e$ and $y_e$ interchanges $X_\eta$ and $Y_e$ and leaves
+$w_e$ unchanged. By \eqref{eq:support-poisson-selection} and the symmetry
+of the pair edge, the two left sides therefore have equal expected sums.
+Adding the inequalities and using $\sum_{e\ni o}w_e\le1$ gives
+\[
+ 2\E\sum_{e\ni o}w_e\mathbf1_{\{X_\eta\le1\}}
+ \le 2\E\sum_{e\ni o}\beta_e y_e\mathbf1_{\{y_e\le1\}}
+    +1+\E\sum_{e\ni o}\mathbf1_{\{x_e>1,\,y_e>1\}}.
+\]
+For the pair edge the deleted messages are $1/U_\eta,1/V_\eta$.
+For the ordinary edges \eqref{eq:support-poisson-selection} replaces
+the expected sum by $d$ times the expectation for two independent
+copies of $X_\eta$. Thus
 \begin{align*}
- \E\sum_{e\ni o}\mathbf1_{\{x_e>1,\,y_e>1\}}
- &=\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2,\\
  \E\sum_{e\ni o}\beta_e y_e\mathbf1_{\{y_e\le1\}}
  &=r^2\,\E\!\left[U_\eta^{-1}\mathbf1_{\{U_\eta\ge1\}}\right]
-   +d\,\E\!\left[X_\eta\mathbf1_{\{X_\eta\le1\}}\right].
+   +d\,\E\!\left[X_\eta\mathbf1_{\{X_\eta\le1\}}\right],\\
+ \E\sum_{e\ni o}\mathbf1_{\{x_e>1,\,y_e>1\}}
+ &=\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2.
 \end{align*}
-By symmetry under exchange of the endpoints,
-\[
- 2\E\sum_{e\ni o}w_e\mathbf1_{\{y_e>1\}}\le
- 1+\Prob(U_\eta<1)^2+d\Prob(X_\eta>1)^2.
-\]
-Inserting both estimates into the bound for
-$\E\sum_{e\ni o}w_e\mathbf1_{\{X_\eta\le1\}}$ and rearranging gives \eqref{eq:root-edge-balance}.
+Substituting these two identities in the preceding bound and using
+the estimate from \eqref{eq:feasible-field} gives \eqref{eq:root-edge-balance}.
 
 We now show why \eqref{eq:root-edge-balance} is incompatible with
 $u(t)=a>0$ for every $t>0$. The elementary estimates we need are
