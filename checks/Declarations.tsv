@@ -1,0 +1,211 @@
+manuscript	declaration	source	line	audit_line	axioms
+Model and inputs	SpectralEdge.Bernoulli.prob_eq	lean/Bernoulli.lean	52	31	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.Bernoulli.independent_entries	lean/Bernoulli.lean	91	33	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.Bernoulli.entry_one	lean/Bernoulli.lean	96	35	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.Bernoulli.entry_zero	lean/Bernoulli.lean	103	37	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.ModelEdge.average_roots	lean/ModelEdge.lean	37	39	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.ModelEdge.radius_order	lean/ModelEdge.lean	57	41	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.Verified.limiting_measure	lean/Verified.lean	28	43	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.Verified.unique_limit	lean/Verified.lean	33	45	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.ModelEdge.complex_tests	lean/BoundedWeak.lean	56	47	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.ModelEdge.actual_upper	lean/ActualUpper.lean	18	49	propext, Classical.choice, Quot.sound
+Model and inputs; Section 6, proof of Proposition 3	SpectralEdge.Plant.small_log	lean/WindowLaw.lean	23	51	propext, Classical.choice, Quot.sound
+Model and inputs	SpectralEdge.ModelEdge.outer	lean/ModelEdge.lean	141	53	propext, Classical.choice, Quot.sound
+Theorem 1; Section 7, completion of Theorem 1	SpectralEdge.Verified.theorem_one	lean/Verified.lean	48	57	propext, Classical.choice, Quot.sound
+Theorem 1; Section 7, completion of Theorem 1	SpectralEdge.Verified.results	lean/Verified.lean	65	59	propext, Classical.choice, Quot.sound
+Theorem 1	SpectralEdge.Manuscript.support	lean/Manuscript.lean	53	61	propext, Classical.choice, Quot.sound
+Theorem 1; Proposition 11 and the outer-radius argument	SpectralEdge.Article.outer_radius	lean/Article.lean	110	63	propext, Classical.choice, Quot.sound
+Theorem 1; Section 7, completion of Theorem 1	SpectralEdge.Article.no_annular_gaps	lean/Article.lean	177	65	propext, Classical.choice, Quot.sound
+Theorem 1	SpectralEdge.Article.paper	lean/Article.lean	199	67	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.ModelEdge.cutoff_average_le_proportion	lean/ModelEdge.lean	82	71	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.ModelEdge.positive_proportion	lean/ModelEdge.lean	94	73	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.ModelEdge.lower_tail	lean/ModelEdge.lean	118	75	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.ModelEdge.edge	lean/ModelEdge.lean	158	77	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.Manuscript.corollary	lean/Manuscript.lean	70	79	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.Verified.spectral_edge	lean/Verified.lean	83	81	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.Article.many_eigenvalues	lean/Article.lean	124	83	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.Article.edge_from_boundary	lean/Article.lean	146	85	propext, Classical.choice, Quot.sound
+Corollary 2	SpectralEdge.Article.corollary_two	lean/Article.lean	171	87	propext, Classical.choice, Quot.sound
+Section 1, atom at zero	SpectralEdge.Bernoulli.zeroRows_concentration	lean/Bernoulli.lean	226	91	propext, Classical.choice, Quot.sound
+Section 1, atom at zero	SpectralEdge.Eigenlists.zero_rows_dvd	lean/Eigenlists.lean	102	93	propext, Classical.choice, Quot.sound
+Section 1, atom at zero	SpectralEdge.Eigenlists.zero_rows_le	lean/Eigenlists.lean	120	95	propext, Classical.choice, Quot.sound
+Section 1, atom at zero	SpectralEdge.ModelEdge.zero_rows_test	lean/ModelEdge.lean	184	97	propext, Classical.choice, Quot.sound
+Section 1, atom at zero	SpectralEdge.ModelEdge.zero_atom	lean/ModelEdge.lean	198	99	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Hermitization.potential	lean/Hermitization.lean	117	103	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Jacobi.gram_det	lean/Jacobi.lean	76	105	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Jacobi.potential_eq	lean/Jacobi.lean	95	107	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.ModelMoment.second_moment_bound	lean/ModelMoment.lean	122	109	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Envelope.val_eq	lean/Envelope.lean	28	111	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Envelope.val_bounds	lean/Envelope.lean	31	113	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Envelope.bounded	lean/Envelope.lean	51	115	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6); Section 6, proof of Proposition 3	SpectralEdge.Envelope.limit_ae	lean/EnvelopeLimit.lean	17	117	propext, Classical.choice, Quot.sound
+Proposition 3 (Sections 2 and 6)	SpectralEdge.Article.remove_regularization	lean/Article.lean	20	119	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.blocks	lean/BlockGreen.lean	77	123	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.paired_trace	lean/BlockGreen.lean	84	125	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.radial_hasDerivAt	lean/BlockGreen.lean	92	127	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.resolvent_identity	lean/BlockGreen.lean	108	129	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.energy_inverse	lean/GreenBounds.lean	62	131	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.entry_bound	lean/GreenBounds.lean	68	133	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.BlockGreen.entry_lipschitz	lean/GreenBounds.lean	78	135	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.Jacobi.log_det_derivative	lean/Jacobi.lean	55	137	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.Jacobi.radial_derivative	lean/Jacobi.lean	169	139	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.MeanGreen.deriv	lean/MeanGreen.lean	25	141	propext, Classical.choice, Quot.sound
+Lemma 4 and the radial derivative for a finite matrix	SpectralEdge.MeanGreen.lip	lean/MeanGreen.lean	33	143	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.count_law	lean/TreeSpace.lean	177	147	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.branch_law	lean/TreeSpace.lean	161	149	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.count_branches_indep	lean/TreeSpace.lean	262	151	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.side_iid	lean/TreeSpace.lean	257	153	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.sides_independent	lean/TreeSpace.lean	282	155	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.sides_same	lean/TreeSpace.lean	298	157	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.good_ae	lean/TreeDegree.lean	156	159	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.Star.sum_contract	lean/StarContraction.lean	70	161	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.Star.msg_contract	lean/StarContraction.lean	97	163	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.Star.factor_product	lean/StarContraction.lean	145	165	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.iter_bounds	lean/TreeCauchy.lean	41	167	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.iter_cauchy	lean/TreeCauchy.lean	160	169	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.iter_tendsto	lean/TreeLimit.lean	65	171	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.limit_bounds	lean/TreeLimit.lean	57	173	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.TreeSpace.recursion	lean/TreeRadial.lean	17	175	propext, Classical.choice, Quot.sound
+Proposition 5	SpectralEdge.Article.root_recursion	lean/Article.lean	30	177	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.count_labels	lean/NeighborhoodLabel.lean	86	181	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.absent_card	lean/NeighborhoodTests.lean	76	183	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.mass_eq	lean/NeighborhoodMass.lean	49	185	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.event_limit	lean/NeighborhoodMass.lean	65	187	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.cylinder_prob	lean/NeighborhoodFormula.lean	31	189	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.Neighborhood.mass_limit	lean/NeighborhoodFormula.lean	65	191	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.leaf	lean/TGSide.lean	44	193	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.collect	lean/TGSide.lean	61	195	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.eliminate	lean/TGEliminate.lean	19	197	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.split	lean/TGEliminate.lean	33	199	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.combine	lean/TGEliminate.lean	43	201	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.side	lean/TGEliminate.lean	58	203	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.paid	lean/TGEliminate.lean	74	205	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.root	lean/TGEliminate.lean	97	207	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.transfer	lean/TGRec.lean	106	209	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.rows_root	lean/TGRows.lean	117	211	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.rows_child	lean/TGRows.lean	130	213	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.energy_le	lean/TGRows.lean	150	215	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.propagate	lean/TreeGreen.lean	25	217	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.match_bound	lean/TreeGreen.lean	71	219	propext, Classical.choice, Quot.sound
+Lemma 6	SpectralEdge.TreeGreen.err_limit	lean/TGDegree.lean	96	221	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.CouplingLimit.finite_limit	lean/FiniteObserve.lean	29	225	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.CouplingLimit.from_finite	lean/FiniteObserve.lean	41	227	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Neighborhood.actual_trace	lean/TraceTheorem.lean	18	229	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Neighborhood.trace_limit	lean/TraceTheorem.lean	26	231	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.MeanGreen.at_origin	lean/PositiveTrace.lean	29	233	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.MeanGreen.increment	lean/DerivativeBridge.lean	31	235	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Envelope.increment_limit	lean/Envelope.lean	68	237	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Envelope.direction	lean/Envelope.lean	83	239	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Envelope.derivative	lean/Envelope.lean	94	241	propext, Classical.choice, Quot.sound
+Proposition 7	SpectralEdge.Article.radial_derivative	lean/Article.lean	42	243	propext, Classical.choice, Quot.sound
+Lemma 8	SpectralEdge.TreeSpace.regular_lt_one	lean/TreeMono.lean	35	247	propext, Classical.choice, Quot.sound
+Lemma 8	SpectralEdge.TreeSpace.strict_mono	lean/TreeMono.lean	43	249	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.LogKernel.circle_mean	lean/LogCircle.lean	103	253	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.LogKernel.potential_mean	lean/LogCircleAE.lean	80	255	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.LogKernel.clipped_eq	lean/LogCircleAE.lean	112	257	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.LogKernel.unique	lean/LogUnique.lean	159	259	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Manuscript.rotation	lean/ManuscriptRotation.lean	33	261	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.RadialCircle.clipped_ae	lean/RadialCircle.lean	99	263	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.RadialCircle.dense	lean/RadialCircle.lean	118	265	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Secant.intermediate	lean/Secant.lean	24	267	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Manuscript.clipped_secant	lean/RadialCDF.lean	23	269	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Manuscript.cdf_of_potentials	lean/RadialCDF.lean	73	271	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Manuscript.radial_limit	lean/RadialCDF.lean	108	273	propext, Classical.choice, Quot.sound
+Proposition 9	SpectralEdge.Article.radial_limit	lean/Article.lean	50	275	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Cavity.compound_poisson_cap	lean/Cavity.lean	511	279	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Cavity.cap_deficit	lean/Cavity.lean	138	281	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Cavity.deficit_le_caps	lean/Cavity.lean	375	283	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Cavity.edge_criterion	lean/Cavity.lean	438	285	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Manuscript.edge_criterion	lean/RadialCDF.lean	141	287	propext, Classical.choice, Quot.sound
+Theorem 10	SpectralEdge.Verified.criterion	lean/Verified.lean	56	289	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.capped_message	lean/Cavity.lean	102	293	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.cap_comparison	lean/Cavity.lean	116	295	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.Law.laplace_bounds	lean/Cavity.lean	262	297	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.Law.lower_y	lean/Cavity.lean	279	299	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.uniform_y	lean/Cavity.lean	313	301	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.noncollapse	lean/Cavity.lean	325	303	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.radial_gap	lean/Cavity.lean	345	305	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Cavity.limit_lt_one	lean/Cavity.lean	357	307	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Manuscript.noncollapse	lean/RadialCDF.lean	159	309	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Radial.regular_radius	lean/Support.lean	35	311	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Radial.annulus_point	lean/Support.lean	61	313	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Radial.rotate_into_ball	lean/Support.lean	89	315	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Article.below_one_at	lean/Article.lean	56	317	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Article.below_one	lean/Article.lean	71	319	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Article.positive_tail	lean/Article.lean	78	321	propext, Classical.choice, Quot.sound
+Proposition 11 and the outer-radius argument	SpectralEdge.Article.boundary	lean/Article.lean	92	323	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.floor_limit	lean/LogUpper.lean	182	327	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.loss_series	lean/LogKernel.lean	58	329	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.loss_bound	lean/LogKernel.lean	109	331	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.joint_bound	lean/LogMatch.lean	77	333	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.joint_vanishes	lean/LogMatch.lean	87	335	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.LogKernel.kernel_integrable_ae	lean/LogMatch.lean	128	337	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.clipping	lean/EnvelopeClip.lean	22	339	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.point_loss	lean/EnvelopePoint.lean	44	341	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.sandwich	lean/EnvelopePoint.lean	26	343	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.good_sample	lean/EnvelopeBounds.lean	43	345	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.from_below	lean/EnvelopeLower.lean	22	347	propext, Classical.choice, Quot.sound
+Section 6, proof of Proposition 3	SpectralEdge.Envelope.from_above	lean/EnvelopeUpper.lean	31	349	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Star.restore	lean/Star.lean	35	353	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Star.flow_reduce	lean/Star.lean	55	355	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Star.pair_flow	lean/Star.lean	63	357	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Star.sum_rule	lean/Star.lean	70	359	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Star.pair_rule	lean/Star.lean	75	361	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.TreeSpace.sums_eq	lean/TreeData.lean	28	363	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.Campbell.size_bias	lean/Campbell.lean	207	365	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.JointCampbell.lintegral	lean/JointCampbell.lean	233	367	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.JointCampbell.integral	lean/JointCampbell.lean	319	369	propext, Classical.choice, Quot.sound
+Lemma 12	SpectralEdge.TreeSpace.pair_mean	lean/TreeRadial.lean	32	371	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.tangent_coordinate	lean/Simplex.lean	24	375	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.simplex_hessian	lean/Simplex.lean	45	377	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.simplex_tangent	lean/Simplex.lean	94	379	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.unused_extra	lean/Simplex.lean	134	381	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.D_nonneg	lean/Variation.lean	30	383	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.edge_remainder	lean/Variation.lean	37	385	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.shrink_cost	lean/Variation.lean	44	387	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.log_one_add	lean/Variation.lean	59	389	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Variation.raise_cost	lean/Variation.lean	67	391	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.LocalCompare.Feasible.energy_gap	lean/LocalCompare.lean	76	393	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.LocalCompare.Optimal.expansion	lean/LocalCompare.lean	107	395	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.LocalCompare.cost_le	lean/LocalCompare.lean	123	397	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.LocalCompare.three_gaps	lean/LocalCompare.lean	141	399	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.LocalCompare.bound	lean/LocalCompare.lean	151	401	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Joint.Data.pair_zero	lean/Exchange.lean	32	403	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Joint.Data.ordinary_zero	lean/Exchange.lean	46	405	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Joint.Data.flux_zero	lean/JointAssembly.lean	29	407	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Joint.Data.gain	lean/JointAssembly.lean	51	409	propext, Classical.choice, Quot.sound
+Lemma 13	SpectralEdge.Manuscript.comparison	lean/Manuscript.lean	23	411	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.Samples.u_bound	lean/Moment.lean	511	415	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.Samples.split_bound	lean/Moment.lean	531	417	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.Samples.pair_bound	lean/Moment.lean	573	419	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.two_point	lean/Moment.lean	40	421	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.two_point_deficit	lean/Moment.lean	63	423	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Moment.subcritical_atom	lean/Moment.lean	80	425	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.shape_exists	lean/Profile.lean	42	427	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.LaplaceBounds.pointwise_upper	lean/LaplaceBounds.lean	21	429	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.LaplaceBounds.pointwise_lower	lean/LaplaceBounds.lean	41	431	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.Along.lower	lean/Endpoints.lean	28	433	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.Along.upper	lean/Endpoints.lean	36	435	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.Along.endpoints	lean/Endpoints.lean	72	437	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.Along.positive	lean/Endpoints.lean	86	439	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Balance.ordinary	lean/Balance.lean	79	441	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Balance.pair	lean/Balance.lean	142	443	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Balance.bound	lean/Balance.lean	250	445	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.CampbellPair.bound	lean/CampbellPair.lean	191	447	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.EscapeBounds.largeX	lean/EscapeBounds.lean	101	449	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.EscapeBounds.smallU	lean/EscapeBounds.lean	121	451	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.EscapeBounds.truncX	lean/EscapeBounds.lean	144	453	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.EscapeBounds.truncInv	lean/EscapeBounds.lean	166	455	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.EscapeBounds.small_ball	lean/EscapeBounds.lean	82	457	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.finite_bound	lean/NoEscape.lean	25	459	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.Along.zero	lean/NoEscape.lean	40	461	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.impossible	lean/NoEscape.lean	76	463	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.uniform_small_ball	lean/Uniform.lean	24	465	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.Profile.uniform_bounds	lean/Uniform.lean	52	467	propext, Classical.choice, Quot.sound
+Lemma 14	SpectralEdge.TreeSpace.moments	lean/TreeRadial.lean	49	469	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.TreeSpace.growth	lean/TreeRadial.lean	58	473	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.Manuscript.annular_gain	lean/Manuscript.lean	45	475	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.Radial.disk_in_support	lean/Support.lean	109	477	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.Paper.small_positive_moment	lean/Paper.lean	16	479	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.Paper.AtRadius.below_one	lean/Paper.lean	37	481	propext, Classical.choice, Quot.sound
+Section 7, completion of Theorem 1	SpectralEdge.Paper.AtRadius.moment	lean/Paper.lean	42	483	propext, Classical.choice, Quot.sound

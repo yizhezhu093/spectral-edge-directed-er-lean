@@ -74,5 +74,5 @@ regularized secant with $F_\eta$ at an interior point of its interval.
 Monotonicity of $F_\eta$ bounds its value at $r$ between the two
 secants. Pass to $\eta\downarrow0$ first, then shrink the two
 intervals to $r$. The result is $F_\eta(r)\to\mu(\{|w|\le r\})$. This is the input
-used in the comparison of Section 6. There is no differentiation
+used in the comparison of Section 7. There is no differentiation
 of an almost-everywhere limit.

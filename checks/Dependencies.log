@@ -1,0 +1,58 @@
+Project modules: 241; declarations: 3970; theorem constants: 2896
+Axiom union: [Quot.sound, Classical.choice, propext]
+SpectralEdge.Article.outer_radius uses 2411 project constants including itself
+  SpectralEdge.Plant.small_log: true
+  SpectralEdge.ModelEdge.actual_upper: true
+  SpectralEdge.Verified.limiting_measure: false
+  SpectralEdge.Neighborhood.trace_limit: true
+  SpectralEdge.TreeSpace.strict_mono: true
+  SpectralEdge.Verified.criterion: true
+  SpectralEdge.Manuscript.noncollapse: true
+  SpectralEdge.Article.boundary: true
+  SpectralEdge.Profile.uniform_small_ball: false
+  SpectralEdge.Paper.small_positive_moment: false
+  SpectralEdge.Manuscript.annular_gain: false
+  SpectralEdge.Radial.disk_in_support: false
+  SpectralEdge.Verified.theorem_one: false
+SpectralEdge.Article.corollary_two uses 2478 project constants including itself
+  SpectralEdge.Plant.small_log: true
+  SpectralEdge.ModelEdge.actual_upper: true
+  SpectralEdge.Verified.limiting_measure: true
+  SpectralEdge.Neighborhood.trace_limit: true
+  SpectralEdge.TreeSpace.strict_mono: true
+  SpectralEdge.Verified.criterion: true
+  SpectralEdge.Manuscript.noncollapse: true
+  SpectralEdge.Article.boundary: true
+  SpectralEdge.Profile.uniform_small_ball: false
+  SpectralEdge.Paper.small_positive_moment: false
+  SpectralEdge.Manuscript.annular_gain: false
+  SpectralEdge.Radial.disk_in_support: false
+  SpectralEdge.Verified.theorem_one: false
+SpectralEdge.Article.no_annular_gaps uses 2508 project constants including itself
+  SpectralEdge.Plant.small_log: true
+  SpectralEdge.ModelEdge.actual_upper: true
+  SpectralEdge.Verified.limiting_measure: false
+  SpectralEdge.Neighborhood.trace_limit: true
+  SpectralEdge.TreeSpace.strict_mono: true
+  SpectralEdge.Verified.criterion: false
+  SpectralEdge.Manuscript.noncollapse: false
+  SpectralEdge.Article.boundary: false
+  SpectralEdge.Profile.uniform_small_ball: true
+  SpectralEdge.Paper.small_positive_moment: true
+  SpectralEdge.Manuscript.annular_gain: true
+  SpectralEdge.Radial.disk_in_support: false
+  SpectralEdge.Verified.theorem_one: false
+SpectralEdge.Article.paper uses 2639 project constants including itself
+  SpectralEdge.Plant.small_log: true
+  SpectralEdge.ModelEdge.actual_upper: true
+  SpectralEdge.Verified.limiting_measure: true
+  SpectralEdge.Neighborhood.trace_limit: true
+  SpectralEdge.TreeSpace.strict_mono: true
+  SpectralEdge.Verified.criterion: true
+  SpectralEdge.Manuscript.noncollapse: true
+  SpectralEdge.Article.boundary: true
+  SpectralEdge.Profile.uniform_small_ball: true
+  SpectralEdge.Paper.small_positive_moment: true
+  SpectralEdge.Manuscript.annular_gain: true
+  SpectralEdge.Radial.disk_in_support: true
+  SpectralEdge.Verified.theorem_one: true

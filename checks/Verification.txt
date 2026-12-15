@@ -1,0 +1,47 @@
+Verification record: The spectral edge of sparse directed Erdős–Rényi graphs
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Mathlib v4.36.0, commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+Base proof sources: ff877d2b824f07d6a58c0eafb72e36b3d0765388
+
+Commands run in the Lean project; selected output and exit status:
+
+$ lake build
+Build completed successfully (8262 jobs).
+Exit status: 0
+
+$ lake env lean ArticleAudit.lean
+210 signatures with their axiom sets; transcript: ArticleAudit.log
+Exit status: 0
+
+$ lake env lean ../checks/Dependencies.lean
+Project modules: 241; declarations: 3970; theorem constants: 2896
+Axiom union: [Quot.sound, Classical.choice, propext]
+Transcript: Dependencies.log
+Exit status: 0
+
+$ lake env lean ../checks/SectionFive.lean
+Explicit Section 5 constants; transcript: SectionFive.log
+Exit status: 0
+
+$ lake env leanchecker --fresh --verbose Article
+replaying Article with --fresh
+Exit status: 0
+
+Fresh kernel replay started: 2026-12-15 07:05:16 UTC
+Fresh kernel replay finished: 2026-12-15 07:29:50 UTC
+
+The build reused artifacts from a build of the byte-identical pinned base
+modules. The fresh replay targets Article, including its imported proofs.
+The audit commands and the supplemental inequalities run separately.
+The ordinary Lean build reports linter/deprecation warnings in existing
+sources; these are not proof holes.
+
+TeX: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error main3_arxiv_lean.tex
+The project and standalone source both compiled to 22 pages. All 22 pages
+rendered identically in the two builds with pdftoppm -scale-to 890 -png.
+No undefined references, unresolved citations or overfull boxes.
+One underfull line in the bibliography.
+
+SHA256  manuscript/main3_arxiv_lean.tex  f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614
+SHA256  manuscript/main3_arxiv_lean.pdf  9134ebf650e62cff4036e3bd229f05298cc71d4ca1f274b3660f9144b1e70c5d

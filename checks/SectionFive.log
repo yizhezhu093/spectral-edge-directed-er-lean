@@ -1,0 +1,14 @@
+SpectralEdge.Article.section_five {d r α : ℝ} (hd : 1 < d) (hr : 0 < r) (ha : 1 / d < α) (ha' : α < min 1 (1 / r ^ 2)) :
+  have τ := 1 / (1 - α);
+  have b := SpectralEdge.Cavity.cap τ (1 - α * r ^ 2);
+  have κ := (d * α - 1) * b / (d * α * (1 + b));
+  have β := κ / (4 * d);
+  0 < τ ∧
+    0 < κ ∧
+      0 < β ∧
+        ∀ (η : ℝ) (he : 0 < η),
+          κ ≤ (⋯.law ⋯).y τ ∧
+            κ ^ 2 / (1 + r ^ 2 * τ ^ 2) ≤ 1 - SpectralEdge.TreeSpace.regular d r η ∧
+              (η < κ / (2 * τ) →
+                β ≤ (SpectralEdge.TreeSpace.law d).real {ω | β / τ ≤ SpectralEdge.TreeSpace.limit r η ω})
+'SpectralEdge.Article.section_five' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -71,7 +71,7 @@ roots = [
   "WindowSetup", "PlantSelection", "ManuscriptRotation", "RadialCircle",
   "BoundedWeak", "Initialization", "WindowBridge", "RadialCDF",
   "WindowLaw", "Verified", "PatternAudit", "ManuscriptAudit",
-  "ProgressAudit", "VerifiedAudit"
+  "ProgressAudit", "VerifiedAudit", "Article", "ArticleAudit"
 ]
 
 [[lean_lib]]

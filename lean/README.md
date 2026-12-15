@@ -1,16 +1,18 @@
 # The spectral edge of sparse directed Erdős–Rényi graphs — Lean sources
 
 **Result.** [Verified.lean](Verified.lean) contains an unconditional Lean 4
-proof of Theorem 1 and the spectral-edge corollary for each fixed real
+proof of Theorem 1 and Corollary 2 (spectral edge) for each fixed real
 d > 1. The paper and Lean both pass from finite Bernoulli matrices to
 a Poisson tree at fixed regularization and then recover radial mass
 from differences of logarithmic potentials.
 
-The accompanying revision of main3.tex has SHA-256
-d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420.
-Section 6 uses the one-root comparison and the compactification in
-[Reciprocal.lean](Reciprocal.lean). [ProofMap.md](ProofMap.md) explains
-the shorter arguments used in the text of Sections 2, 4 and 5.
+The accompanying [manuscript](../manuscript/main3.tex) has SHA-256
+`f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614`.
+[Article.lean](Article.lean) separates the outer radius and Corollary 2
+from the full disk argument in Section 7. See the [proof map](ProofMap.md)
+and [equation index](Equations.md) for the correspondence with the paper.
+[ArticleAudit.lean](ArticleAudit.lean) checks 210 declarations; see the
+[transcript](../checks/ArticleAudit.log) and [verification record](../checks/Verification.txt).
 
 ## Reading the development
 
@@ -30,12 +32,12 @@ All theorem names below are in namespace SpectralEdge.
 * Resolvent.lean gives the root Schur calculation and the restored-edge
   identity. LocalCompare.three_gaps and LocalCompare.bound compare three
   assignments. Joint.Data.pair_zero, ordinary_zero and gain implement the
-  cancellation and the comparison in Section 6, including the factor 2.
+  cancellation and the comparison in Section 7, including the factor 2.
   Variation.lean bounds the transfer cost by elementary log inequalities.
 * Balance.bound proves the finite-η weight count used to rule out a
-  two-point limit. Reciprocal.limit_recursion and Reciprocal.masses give
-  the shorter compactified reciprocal argument now in §6.6. The original
-  transform proof is retained as an independent route. TreeSpace.moments needs only the
+  two-point limit. Lemma 14 uses Laplace transforms as in Profile.lean,
+  Endpoints.lean and NoEscape.lean. Reciprocal.lean contains an alternative
+  compactification argument. TreeSpace.moments needs only the
   parameter restrictions d > 1 and 0 < r < √d. TreeSpace.growth gives
   strict growth for any two positive ordered radii with the smaller below
   √d, whenever both radial limits exist.
@@ -115,12 +117,10 @@ the manifest:
 
     lake exe cache get
     lake build
-    lake env lean -DwarningAsError=true VerifiedAudit.lean
-    lake env lean -DwarningAsError=true --run KernelCheck.lean Verified
-    lake env lean -DwarningAsError=true ProgressAudit.lean
-    lake env lean -DwarningAsError=true ManuscriptAudit.lean
-    lake env lean -DwarningAsError=true SpectralEdge.lean
-    lake env lean -DwarningAsError=true PatternAudit.lean
+    lake env lean ArticleAudit.lean
+    lake env lean ../checks/Dependencies.lean
+    lake env lean ../checks/SectionFive.lean
+    lake env leanchecker --fresh --verbose Article
 
 For the Palomar challenge/solution check, `lake build` also builds
 `Challenge` and `Solution` (default targets in `lakefile.toml`), which can be

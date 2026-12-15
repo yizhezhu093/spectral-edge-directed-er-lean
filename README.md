@@ -5,7 +5,7 @@ Simon Coste and Yizhe Zhu
 [Read the paper (PDF)](manuscript/spectral-edge.pdf)
 
 This repository contains the manuscript and a Lean 4 proof of **Theorem 1
-and its spectral-edge corollary**. The paper studies matrices with independent Bernoulli
+and Corollary 2 (spectral edge)**. The paper studies matrices with independent Bernoulli
 entries of parameter $d/n$ for fixed $d>1$. Its main theorem identifies
 the support of the limiting empirical spectral measure with the closed
 disk of radius $\sqrt d$.
@@ -14,10 +14,10 @@ disk of radius $\sqrt d$.
 
 - [LaTeX source](manuscript/main3.tex), [bibliography](manuscript/refs.bib)
   and [figures](manuscript/figures).
-- [Paper-facing Lean statements](lean/Manuscript.lean) and
-  [equation-by-equation proof map](lean/ProofMap.md).
+- [Paper-facing Lean statements](lean/Article.lean), [proof map](lean/ProofMap.md)
+  and [equation index](lean/Equations.md).
 - [Lean build instructions](lean/README.md) and
-  [historical kernel replay transcript](lean/kernel-replay.log).
+  [verification record for the paper](checks/Verification.txt).
 
 ## Formal result
 
@@ -31,11 +31,11 @@ uses the paper's one-based indexing.
 
 The manuscript and the [finite-matrix proof](lean/FiniteProof.md)
 use regularized log determinants, finite tree neighborhoods, and the
-two-radius comparison in Section 6. The text cites known inputs that
+two-radius comparison in Section 7. The text cites known inputs that
 Lean proves, including the [small singular value estimate](lean/WindowGuide.md).
 The audit covers the formal results, not every sentence in the paper.
-See [scope](lean/ProofMap.md#boundaries) and the
-[historical statement and axiom audit](lean/verified-audit.log).
+See [scope](lean/ProofMap.md#conventions-and-scope) and the
+[statement and axiom audit](checks/ArticleAudit.log).
 
 ## Build
 
@@ -58,11 +58,17 @@ in [lakefile.toml](lean/lakefile.toml) and exact revision
 cd lean
 lake exe cache get
 lake build
-lake env lean -DwarningAsError=true VerifiedAudit.lean
-lake env lean -DwarningAsError=true --run KernelCheck.lean Verified
-lake env lean -DwarningAsError=true ProgressAudit.lean
-lake env lean -DwarningAsError=true ManuscriptAudit.lean
+lake env lean ArticleAudit.lean
+lake env lean ../checks/Dependencies.lean
+lake env lean ../checks/SectionFive.lean
+lake env leanchecker --fresh --verbose Article
 ```
+
+The [verification record](checks/Verification.txt) uses the standalone names
+`main3_arxiv_lean.tex` and `main3_arxiv_lean.pdf`. The files here are
+byte-identical, named `manuscript/main3.tex` and `manuscript/spectral-edge.pdf`.
+The paper audit covers the 241 proof and audit modules in the record;
+the Palomar challenge template is separate.
 
 **Historical note (earlier Lean 4.19.0 environment):** The saved log
 transcripts in `lean/` (`kernel-replay.log`, `verified-audit.log`,
