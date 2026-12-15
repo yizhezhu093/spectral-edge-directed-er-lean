@@ -45,3 +45,18 @@ One underfull line in the bibliography.
 
 SHA256  manuscript/main3_arxiv_lean.tex  f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614
 SHA256  manuscript/main3_arxiv_lean.pdf  9134ebf650e62cff4036e3bd229f05298cc71d4ca1f274b3660f9144b1e70c5d
+
+Manuscript revision: notation and fractional matchings (2026-12-15)
+
+The 22-page build and hashes above refer to the audited version at
+commit 354bec1. The revision changes the exposition, not the Lean
+sources. No new Lean run is claimed for this manuscript build.
+
+TeX: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main3.tex
+Both source trees produced the same rendering on all 24 pages
+(pdftoppm -scale-to 890 -png). No undefined references, unresolved
+citations or overfull boxes. One underfull line in the bibliography.
+The proof map and equation index use the revised page numbers.
+
+SHA256  manuscript/main3.tex  5b49bf527a4b3861a6f4130f009c871f818b23d5bb27e7122503929d3b1d654e
+SHA256  manuscript/spectral-edge.pdf  176167e097988c08080946297a7183311f20acf571d00b30b8fb6547b324bd11

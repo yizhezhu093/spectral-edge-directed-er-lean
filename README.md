@@ -64,9 +64,10 @@ lake env lean ../checks/SectionFive.lean
 lake env leanchecker --fresh --verbose Article
 ```
 
-The [verification record](checks/Verification.txt) uses the standalone names
-`main3_arxiv_lean.tex` and `main3_arxiv_lean.pdf`. The files here are
-byte-identical, named `manuscript/main3.tex` and `manuscript/spectral-edge.pdf`.
+The [verification record](checks/Verification.txt) distinguishes the original
+Lean audit from the later notation and exposition revision. The revised
+paper uses fractional matchings in Section 7 to explain the same comparison
+of weights. The Lean sources are unchanged.
 The paper audit covers the 241 proof and audit modules in the record;
 the Palomar challenge template is separate.
 

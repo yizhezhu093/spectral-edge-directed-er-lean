@@ -7,7 +7,7 @@ a Poisson tree at fixed regularization and then recover radial mass
 from differences of logarithmic potentials.
 
 The accompanying [manuscript](../manuscript/main3.tex) has SHA-256
-`f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614`.
+`5b49bf527a4b3861a6f4130f009c871f818b23d5bb27e7122503929d3b1d654e`.
 [Article.lean](Article.lean) separates the outer radius and Corollary 2
 from the full disk argument in Section 7. See the [proof map](ProofMap.md)
 and [equation index](Equations.md) for the correspondence with the paper.

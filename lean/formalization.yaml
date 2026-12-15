@@ -40,7 +40,7 @@ sources:
     location: "Theorem 1, Corollary 2 (Spectral edge), eq. (1.6), Sections 4–7 of the accompanying manuscript"
     relationship: "formalizes"
     author_endorsement: "participated"
-    note: "Accompanying manuscript in manuscript/main3.tex (SHA-256 f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614). Previous manuscript (SHA-256 d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420). Earlier source for the same statements: SHA-256 aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811. See lean/ProofMap.md for the correspondence with the proofs."
+    note: "Accompanying manuscript in manuscript/main3.tex (SHA-256 5b49bf527a4b3861a6f4130f009c871f818b23d5bb27e7122503929d3b1d654e). Before the notation revision: SHA-256 f7435d1930e93e6c03470ad7f7e637e7c03b4c79ec6528705af615d31be2c614. Previous manuscript (SHA-256 d07207b15dc4d45127f19912e66c48f7b2a883fa294131ac97a6b0a89352a420). Earlier source for the same statements: SHA-256 aa74a1be78851407eb5fb30e89912fbb341f3f0d0263d7ad004d2ff049628811. See lean/ProofMap.md for the correspondence with the proofs."
   - title: "The limiting spectral law for sparse iid matrices"
     authors:
       - "Ashwin Sah"
