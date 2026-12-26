@@ -78,3 +78,21 @@ in the bibliography.
 
 SHA256  manuscript/main3.tex  e89cc43d7708c495f8449db688b5a120fbfc0bc4dc2dbd42e325cbc684318dbd
 SHA256  manuscript/spectral-edge.pdf  be93783ef0d34abc50da8d9f9892aa3674af05bfdb7070ee23a00b798f8711e2
+
+Manuscript revision: clean arXiv-aligned version (2026-12-26)
+
+The preceding pair of hashes refers to commit 7a83b7a. The revision
+restores wording and finite-tree calculations from arXiv:2609.18369v1
+while retaining the finite-matrix proof and the full-support argument.
+Revision coloring is switched off. Lean sources, toolchain and dependency
+pins are unchanged from 354bec1. No new Lean run is claimed.
+
+TeX: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -outdir=build main3.tex
+The two local builds of the Overleaf and GitHub sources rendered
+identically on all 26 pages (pdftoppm -scale-to 890 -png). Text and
+pagination match the marked version. No unresolved references or
+citations, overfull or underfull boxes, or broken internal PDF links.
+The statement and equation indexes refer to the clean PDF.
+
+SHA256  manuscript/main3.tex  098746a5cf2044c47c215747b509ed153c55e0ec21f8b5a967c4ac4467e07a96
+SHA256  manuscript/spectral-edge.pdf  5c0c94fbe6186abc64971f331399794d5afc74916593fc4d6aa337b26dab1b04

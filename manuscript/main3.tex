@@ -40,7 +40,6 @@
    \DeclareGraphicsExtensions{.eps}
 \fi
 \graphicspath{{.}{figures/}}
-
 \numberwithin{equation}{section}
 
 \usepackage{doi}
@@ -51,12 +50,24 @@
   urlcolor=UrlPurple,
   pdfborder={0 0 0}
 }
-
+\newcommand{\Ber}{\mathrm{Ber}}
+\newcommand{\Pois}{\mathrm{Poi}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
 \newcommand{\dd}{\,\mathrm{d}}
+
+\newcommand{\Id}{\mathbf{1}}
 \DeclareMathOperator{\diag}{diag}
+
+% Changes relative to arXiv:2609.18369v1. Set \showchangesfalse for a clean copy.
+\newif\ifshowchanges
+\showchangesfalse
+\newcommand{\revisioncolor}{%
+  \ifshowchanges\color{blue}\hypersetup{allcolors=blue}\else\color{.}\fi}
+\DeclareRobustCommand{\rev}[1]{\begingroup\revisioncolor#1\endgroup}
+\newenvironment{revision}{\revisioncolor}{}
+\pdfstringdefDisableCommands{\def\rev#1{#1}}
 
 \title{The spectral edge of sparse directed Erd\H{o}s--R\'enyi graphs}
 \author{Simon Coste}
@@ -65,23 +76,21 @@
 \author{Yizhe Zhu}
 \address{Department of Mathematics, University of Southern California}
 \email{yizhezhu@usc.edu}
-\date{\today}
+\date{\rev{\today}}
 
 \begin{document}
 
 \begin{abstract}
 Let $d>1$ be fixed and let $A_n$ be an $n\times n$ matrix with independent
-Bernoulli entries of mean $d/n$. For every $0<r<\sqrt d$, we prove that, with high
+$\Ber(d/n)$ entries. For every $0<r<\sqrt d$, we prove that, with high
 probability, a positive proportion of the eigenvalues of $A_n$ have modulus
 larger than $r$.
-The resulting lower bound and the known upper bound imply that the modulus
-of the second largest eigenvalue converges in probability to $\sqrt d$.
+Together with the known upper bound, this implies that the modulus of
+the second largest eigenvalue converges in probability to $\sqrt d$.
 
-By the convergence theorem of Sah, Sahasrabudhe, and Sawhney
-\cite{sah2023limiting}, the empirical spectral measure of $A_n$ converges
-weakly in probability to a deterministic probability measure $\mu_d$. Using a resolvent recursion on Poisson--Galton--Watson trees,
-we first prove that the outer radius of its support is $\sqrt d$. We then
-show that the support is the whole closed disk of radius $\sqrt d$.
+The convergence theorem of Sah, Sahasrabudhe, and Sawhney \cite{sah2023limiting} gives weak convergence of the empirical spectral measure of $A_n$ to \rev{a deterministic probability measure} $\mu_d$ in probability.
+We prove that the outer radius of its support is $\sqrt d$,  using a resolvent recursion on Poisson--Galton--Watson trees.
+\rev{We also show that the support is the whole closed disk of radius $\sqrt d$.}
 \end{abstract}
 
 \maketitle
@@ -91,12 +100,12 @@ show that the support is the whole closed disk of radius $\sqrt d$.
 }
 
 \vspace{-\baselineskip}
-\begin{figure}[!ht]
+\begin{figure}[h!]
   \centering
   \includegraphics[width=0.49\textwidth]{figures/spectrum_er.pdf}\hfill
   \includegraphics[width=0.49\textwidth]{figures/radial_profiles.pdf}
-  \caption{Left: an overlay of the spectra of $40$ independent directed Erd\H{o}s--R\'enyi adjacency matrices with $n=500$ vertices and mean degree $d=3$. The outliers visible near $d$ are the Perron eigenvalues.
-  Right: empirical radial densities of $|\lambda|/\sqrt{d}$ for various values of $d\in[1.5,2.5]$, each pooled over $50$ independent matrices of size $n=1000$ (the Perron eigenvalue and the atom at $0$ were removed).}
+  \caption{Left: an overlay of the spectra of $N=40$ independent directed Erd\H{o}s--R\'enyi adjacency matrices with $n=500$ vertices and degree $d=3$. The outliers visible near $d$ are the Perron eigenvalues.
+  Right: empirical radial densities of $|\lambda|/\sqrt{d}$ for various values of $d\in[1.5,2.5]$, each pooled over $N=50$ independent matrices of size $n=1000$ (Perron eigenvalue and atom at $0$ were removed).  }
   \label{fig:spectral-edge}
 \end{figure}
 \clearpage
@@ -105,7 +114,7 @@ show that the support is the whole closed disk of radius $\sqrt d$.
 
 \subsection{Context and main result}
 
-Let $A_n$ be the adjacency matrix of a directed Erd\H{o}s--R\'enyi graph with mean degree $d>1$: all the $n^2$ entries of $A_n$ are independent Bernoulli random variables with mean $d/n$. We always take $n\ge d$. We denote by $\lambda_i(A_n)$ its (complex) eigenvalues, counted with algebraic multiplicity and ordered by decreasing modulus, and we write
+Let $A_n$ be the adjacency matrix of a directed Erd\H{o}s-R\'enyi graph with mean degree $d>1$: all the $n^2$ entries of $A_n$ are independent Bernoulli random variables with mean $d/n$. \rev{We take $n\ge d$.} We \rev{denote by} $\lambda_i(A_n)$ its (complex) eigenvalues, \rev{counted with algebraic multiplicity and} ordered by decreasing modulus, and we write
 \[
 \mu_{A_n}=\frac1n\sum_{j=1}^n\delta_{\lambda_j(A_n)}
 \]
@@ -120,45 +129,49 @@ Consequently,
  \operatorname{supp}\mu_d\subseteq\overline D(0,\sqrt d),
 \end{equation}
 where $\overline D(0,r):=\{z\in\C:|z|\le r\}$ is the closed disk.
-Indeed, for $r>\sqrt d$, with high probability at most one eigenvalue
+\rev{Indeed, for $r>\sqrt d$, with high probability at most one eigenvalue
 lies outside $\overline D(0,r)$. Applying weak convergence in probability
 to $z\mapsto\min\{1,(|z|-r)_+\}$, where $x_+=\max\{x,0\}$,
-gives $\mu_d(\{z:|z|>r\})=0$.
+gives $\mu_d(\{z:|z|>r\})=0$.}
 It was conjectured in the literature that this upper bound on $|\lambda_2(A_n)|$ is actually optimal, see for example \cite[Section~4]{coste2023sparse} for a discussion. In this paper, we positively answer the question by proving the matching lower bound.
 
-\begin{theorem}[Support of the limiting measure]\label{thm:main}
+\begin{theorem}[\rev{Support of the limiting measure}]\label{thm:main}
 Let $d>1$, and let $\mu_d$ be the deterministic limiting empirical
-spectral measure of matrices with independent Bernoulli entries of mean $d/n$. Then
+spectral measure of matrices with independent $\Ber(d/n)$ entries.
+\begin{revision}
+Then
 \begin{equation}\label{eq:full-support}
  \operatorname{supp}\mu_d=\overline D(0,\sqrt d).
 \end{equation}
+\end{revision}
 In particular, the outer radius of its support is
 \begin{equation}\label{eq:outer-radius}
  \max\{|z|:z\in\operatorname{supp}\mu_d\}=\sqrt d.
 \end{equation}
 \end{theorem}
 
-We prove \eqref{eq:outer-radius} first. Write $F(r)=\mu_d(\overline D(0,r))$.
-In view of \eqref{eq:outer-containment}, it suffices to show that at every
-continuity point $r\in(0,\sqrt d)$ of $F$,
+\rev{We first prove \eqref{eq:outer-radius}. Write $F(r)=\mu_d(\overline D(0,r))$.}
+In view of \eqref{eq:outer-containment}, it suffices to prove that for \rev{every continuity point} $r\in(0,\sqrt d)$ \rev{of $F$},
 \begin{equation}\label{eq:target-tail}
- 1-F(r)=\mu_d\bigl(\{z\in\C:|z|>r\}\bigr)>0.
+\rev{1-F(r)=}\mu_d\bigl(\{z\in\C:|z|>r\}\bigr)>0.
 \end{equation}
-Indeed, for any $0\le r<\sqrt d$ we can choose a continuity point
-$s\in(r,\sqrt d)$, so that $F(r)\le F(s)<1$. Together with the known upper bound,
-\eqref{eq:outer-radius} determines the limiting modulus of each nonleading eigenvalue of fixed index.
+By monotonicity, this then holds for every $r\in(0,\sqrt{d})$.
+\rev{Indeed, we can choose a continuity point $s\in(r,\sqrt d)$ and use $F(r)\le F(s)<1$.}
+
+Fix \rev{$r<\sqrt d$ and put $\varphi(z)=\min\{1,(|z|-r)_+\}$. By \eqref{eq:outer-radius}, $\varphi$ is positive at some point of the support.} Then
+\[
+c:=\int\varphi\,\dd\mu_d>0.
+\]
+As a corollary, we show that the modulus of
+the second largest eigenvalue of $A_n$ converges in probability to $\sqrt d$. In fact, we can obtain a slightly stronger corollary:
 \begin{corollary}[Spectral edge]\label{cor:edge} We have
     \begin{equation}\label{eq:fixed-index-edge}
  |\lambda_j(A_n)|\xrightarrow[n\to\infty]{\Prob}\sqrt d
  \qquad\text{for every fixed }j\ge2.
 \end{equation}
 \end{corollary}
-
 \begin{proof}
-Fix $r<\sqrt d$ and put $\varphi(z)=\min\{1,(|z|-r)_+\}$.
-By \eqref{eq:outer-radius} there is a point of the support at which
-$\varphi$ is positive. Thus $c:=\int\varphi\,\dd\mu_d>0$.
-Since $\mu_{A_n}$ converges weakly to $\mu_d$ in probability,
+Since $\mu_{A_n}$ converges weakly to $\mu_d$ in probability, for the function $\varphi$ chosen above,
 \[
 \Prob\left(\int\varphi\,\dd\mu_{A_n}\ge c/2\right)\longrightarrow 1.
 \]
@@ -168,28 +181,31 @@ On this event,
 \ge \int\varphi\,\dd\mu_{A_n}
 \ge \frac{c}{2}.
 \]
-Taking $r=\sqrt d-\varepsilon$, we see that, with probability tending
-to one, at least a fraction $c/2$ of the eigenvalues have modulus greater
-than $\sqrt d-\varepsilon$. Here $c>0$ depends only on $d$ and
-$\varepsilon$. Our proof does not give a precise estimate for this fraction.
+Thus, for every $\varepsilon>0$, \rev{taking $r=\sqrt d-\varepsilon$, we see that} there is a positive constant
+depending only on $d$ and $\varepsilon$ such that, with probability
+tending to one, at least this fraction of the eigenvalues of $A_n$
+have modulus greater than $\sqrt d-\varepsilon$. Our proof does not
+give a precise estimate for this fraction.
 
-For every fixed $j\ge2$, we have $nc/2\ge j$ for all sufficiently
-large $n$. Hence $|\lambda_j(A_n)|>\sqrt d-\varepsilon$ with probability
-tending to one. For the upper bound, use $|\lambda_j(A_n)|\le|\lambda_2(A_n)|$
-and the cited estimate on $|\lambda_2(A_n)|$.
+For every fixed integer $j\ge2$, \rev{we have $nc/2\ge j$ for all sufficiently large $n$, so}
+$|\lambda_j(A_n)|\ge\sqrt d-\varepsilon$ with probability tending to
+one. Combining this with
+$|\lambda_j(A_n)|\le|\lambda_2(A_n)|$ and the cited upper bound finishes the proof.
 \end{proof}
 
-\paragraph{\textit{What the theorem says about the support.}}
-Since $\mu_d$ is rotationally invariant (see Proposition~\ref{prop:cdf}), \eqref{eq:outer-radius} and
+\paragraph{\rev{\textit{What the theorem says about the support.}}}
+Since $\mu_d$ is rotationally invariant \rev{(see Proposition~\ref{prop:cdf})}, \eqref{eq:outer-radius} and
 closedness of the support imply that the entire circle
 $\{z:|z|=\sqrt d\}$ belongs to the support. The origin also belongs to
 the support. More precisely,
 \begin{equation}\label{eq:zero-atom-lower-bound}
  \mu_d(\{0\})\ge e^{-d}.
 \end{equation}
-To prove \eqref{eq:zero-atom-lower-bound}, let $Z_n$ count the zero rows of $A_n$. The row indicators
+To see this, let $Z_n$ count the zero rows of $A_n$. The row indicators
 are independent, each with mean $(1-d/n)^n$, so
-$Z_n/n\to e^{-d}$ in probability. In the expansion of $\det(zI-A_n)$,
+$Z_n/n\to e^{-d}$ in probability.
+\begin{revision}
+In the expansion of $\det(zI-A_n)$,
 each zero row contributes a factor $z$. Thus for each $k\ge1$,
 \[
  \int\varphi_k\,\dd\mu_{A_n}\ge Z_n/n,
@@ -198,6 +214,7 @@ each zero row contributes a factor $z$. Thus for each $k\ge1$,
 By weak convergence in probability, $\int\varphi_k\,\dd\mu_d\ge e^{-d}$.
 Since $\varphi_k\downarrow\mathbf 1_{\{0\}}$, dominated convergence gives
 \eqref{eq:zero-atom-lower-bound}.
+\end{revision}
 We have therefore established the support inclusions
 \begin{equation}\label{eq:support-inclusions}
  \{0\}\cup\{z:|z|=\sqrt d\}
@@ -205,156 +222,110 @@ We have therefore established the support inclusions
  \subseteq\overline D(0,\sqrt d).
 \end{equation}
 
-These inclusions alone do not say whether every interior radius occurs in the
-support. To finish the proof of Theorem~\ref{thm:main}, we show that
+These inclusions \rev{alone} leave open whether every interior radius occurs in the
+support. \rev{To finish the proof of Theorem~\ref{thm:main}, we show that}
 \begin{equation}\label{eq:no-annular-gaps}
- \mu_d\bigl(\{z:a<|z|<b\}\bigr)>0
- \qquad(0\le a<b<\sqrt d).
+ \mu_d\bigl(\{z:r_1<|z|<r_2\}\bigr)>0
+ \qquad(0\le r_1<r_2<\sqrt d).
 \end{equation}
-The annulus bound \eqref{eq:no-annular-gaps} is stronger than \eqref{eq:target-tail}. For example,
+This is stronger than \rev{\eqref{eq:target-tail}}. For example,
 a mixture of an atom at zero and the uniform probability measure on the circle of radius $\sqrt d$, with both weights positive, is rotationally invariant and has positive mass outside every smaller disk, but no mass in an interior annulus.
-In Section~\ref{sec:full-support} we prove \eqref{eq:no-annular-gaps} by
-showing that $F(r_2)>F(r_1)$ for continuity points $a<r_1<r_2<b$.
+\rev{In Section~\ref{sec:full-support} we prove \eqref{eq:no-annular-gaps} by
+choosing continuity points $r_1<s_1<s_2<r_2$ of $F$ and showing that $F(s_2)>F(s_1)$.}
 
 \subsection{Related work}
 
 An important result in spectral graph theory is the
 \emph{Alon--Boppana bound} \cite{nilli1991second}: for fixed integer
-$d\ge3$, along every sequence of finite undirected $d$-regular graphs
-whose orders tend to infinity, the lower limit of the second largest
-adjacency eigenvalue is at least $2\sqrt{d-1}$. This lower bound is deterministic.
+$d\ge3$, every sequence of finite undirected $d$-regular graphs whose
+orders tend to infinity satisfies
+$\liminf\lambda_2\ge2\sqrt{d-1}$. This lower bound is deterministic.
 The matching upper bound for uniformly random regular graphs is the
 \emph{Alon--Friedman theorem}; see
 \cite{charles2020new,chen2026new,huang2024ramanujan,friedman2008proof,bordenave2019eigenvalues}.
 Its proofs are considerably more involved than the elementary lower bound.
 
-When it comes to directed graphs and non-Hermitian matrices, the situation is different. Some tools were developed over the years to prove \emph{upper}
-bounds for the second eigenvalue; see
-\cite{coste2021spectral,coste2023sparse,coste2024characteristic}.
-For related results on the spectral radius and outliers, see
-\cite{bordenave2022convergence,belinschi2021outlier}. But proving
-\emph{lower} bounds for the second eigenvalue of non-Hermitian matrices
-is more difficult. One obstacle is the lack of a min--max
-characterization of eigenvalue moduli. Another is the loose relation
-between singular values and eigenvalues. In particular, estimates on
-singular values such as those in \cite{brito2022spectral,dumitriu2024extreme}
-do not directly give lower bounds on eigenvalue moduli.
+When it comes to directed graphs and non-Hermitian matrices, the situation is different. Some tools were developed over the years to prove \emph{upper} bounds for the second eigenvalue; see \rev{\cite{coste2021spectral,coste2023sparse,coste2024characteristic} and, for results on spectral radii and outliers, \cite{bordenave2022convergence,belinschi2021outlier}}; but proving \emph{lower} bounds for the second eigenvalue of non-Hermitian operators is more difficult. This seems to be due to the lack of min-max characterizations of eigenvalues, and to the very loose relations between singular values and eigenvalues. \rev{In particular, estimates on singular values such as those in \cite{brito2022spectral,dumitriu2024extreme} do not directly give lower bounds on eigenvalue moduli.}
 
-For random regular digraphs of fixed degree $d\ge 2$, it was proved in
-\cite{coste2021spectral,coste2024characteristic} that, for every
-$\varepsilon>0$, the modulus of the second eigenvalue is at most
-$\sqrt d+\varepsilon$ with high probability. The recent work
+For fixed-degree random regular digraphs \rev{with $d\ge2$}, the upper bound
+$|\lambda_2|\le\sqrt d+o_{\Prob}(1)$ was proved in
+\cite{coste2021spectral,coste2024characteristic}. The recent work
 \cite[Theorem~1.2]{he2026orientedkestenmckaylawrandom} proves convergence
 to the oriented Kesten--McKay law, whose explicit density has support
 $\overline D(0,\sqrt d)$, and hence gives the corresponding lower bound.
 This regular model has fixed in- and out-degrees and a different limiting
-tree from the Poisson-degree model studied here.
+tree operator from the Poisson-degree model studied here.
 
-For directed Erd\H{o}s--R\'enyi graphs, the convergence of the empirical spectral measure was proved in \cite{sah2023limiting}, but there is no explicit expression of the limiting law $\mu_d$ that could allow for a straightforward study of the spectrum. Our proof uses an implicit representation of $\mu_d$ in terms of recursions on random trees.
+For random Erd\H{o}s-Rényi directed graphs, the convergence of the \rev{empirical spectral measure} was proved in \cite{sah2023limiting}, but there is no explicit expression of the limiting law $\mu_d$ that could allow for a straightforward study of the spectrum. \rev{Our} proof uses the implicit representations of $\mu_d$ in terms of recursions on random trees.
 
 For the oriented Poisson random graph model, Metz, Neri, and Rogers study these
-recursions through the cavity method \cite[Section~4.2]{metz2019spectral}. Their stability calculation predicts the boundary $|z|=\sqrt d$, and their numerical solutions suggest a continuous component filling its interior, together with an atom at zero. These calculations motivate the full-disk question; they do not supply a rigorous proof of \eqref{eq:no-annular-gaps}.  Theorem~\ref{thm:main} establishes both the predicted outer radius and the absence of annular gaps.
+recursions through the cavity method \cite[Section~4.2]{metz2019spectral}. Their stability calculation predicts the boundary $|z|=\sqrt d$, and their numerical solutions suggest a continuous component filling its interior, together with an atom at zero. These calculations motivate the full-disk question; they do not supply a rigorous proof of \eqref{eq:no-annular-gaps}.  Our theorem establishes the predicted outer radius \rev{and rules out annular gaps}.
 
 \subsection{Theo McKenzie's work on the non-backtracking matrix}\label{sec:mckenzie}
 
 An important motivation for the study of the spectral edge of random graphs lies in their use for clustering algorithms.
-When clustering random (non-oriented) graphs such as the symmetric
-two-community stochastic block model in the very sparse regime, it turns
-out that representing the graph with the non-backtracking matrix $B$
-gives a natural spectral clustering algorithm that works down to the
-Kesten--Stigum threshold; we refer to the papers
-\cite{krzakala2013spectral,bordenave2018nonbacktracking,abbe2018community}
-and discussions therein for an overview of this large body of work.
-A key argument in these studies was to bound the edge of the bulk of
-the spectrum of $B$. For the undirected Erd\H{o}s--R\'enyi graph
+When clustering random (non-oriented) graphs such as the \rev{symmetric two-community stochastic block model} in the very sparse regime, it turns out that representing the graph with the non-backtracking matrix $B$ gives natural spectral clustering algorithms that work down to the \rev{Kesten--Stigum threshold}; we refer to the papers \rev{\cite{krzakala2013spectral,bordenave2018nonbacktracking,abbe2018community}} and discussions therein for an overview of this large body of work.
+A key argument in these studies was to \rev{bound} the edge of the bulk of the spectrum of $B$.
+\rev{For the undirected Erd\H{o}s--R\'enyi graph
 $G(n,d/n)$ with fixed $d>1$, it was proved in
 \cite{bordenave2018nonbacktracking} that, for every $\varepsilon>0$,
-$|\lambda_2(B)|\le\sqrt d+\varepsilon$ with high probability.
-This upper bound is similar in flavor to the Alon--Friedman theorem
-mentioned above. The matching lower bound was
-conjectured in the same paper, and Theo McKenzie submitted a solution
-only a few days before we posted the first version of this paper:
-\cite[Corollary~2.3]{mckenzie2026alonboppanaboundnonbacktrackingoperator}.
+$|\lambda_2(B)|\le\sqrt d+\varepsilon$ with high probability.}
+This result is similar in flavor to the Alon-Friedman theorem mentioned above.
+The matching lower bound was conjectured in \rev{\cite{bordenave2018nonbacktracking}}, and Theo McKenzie submitted a solution only a few days before we posted \rev{the first version of} this paper: \rev{\cite[Corollary~2.3]{mckenzie2026alonboppanaboundnonbacktrackingoperator}}.
 
-Although studying different models and matrices, both papers (ours and
-\cite{mckenzie2026alonboppanaboundnonbacktrackingoperator}) use the same idea,
-namely the study of the non-degeneracy of the cavity message $X_\eta$ on
-the infinite limiting tree. The convergence arguments, however, are different.
-Here, we relate $X_\eta$ to the logarithmic potential of the limiting
-empirical spectral measure.
+Although studying different models and matrices, both papers (ours and \cite{mckenzie2026alonboppanaboundnonbacktrackingoperator}) \rev{use the same idea}, namely the study of the non-degeneracy of the cavity message $X_\eta$ on the infinite limiting tree; however, the convergence arguments are different. \rev{Here, we relate $X_\eta$ to the logarithmic potential of the limiting
+empirical spectral measure.}
 
 During the writing of this paper, GPT-5.6 found this core argument, and we spent time reworking and organizing the proof.
-At this moment, the core argument for the non-degeneracy of $X_\eta$ was similar to the one in Lemma 4.2 of \cite{mckenzie2026alonboppanaboundnonbacktrackingoperator}. We used Kesten's martingale limit on the limiting tree to construct a nontrivial ``flow'' satisfying the branching identity. But on a subsequent pass, GPT-5.6 found a much simpler and elementary proof. We give a version of it in Section~\ref{sec:noncollapse}:
-it uses only one step of the recursion and the bounded function
-$x\mapsto 1-e^{-tx}$, and dispenses with Kesten's martingale. For this reason, we think that
+At this moment, the core argument for the non-degeneracy of $X_\eta$ was similar to the one in Lemma 4.2 of \cite{mckenzie2026alonboppanaboundnonbacktrackingoperator}. We used Kesten's martingale limit on the limiting tree to construct a nontrivial "flow" satisfying the branching identity. But on a subsequent pass, GPT-5.6 found a much simpler and elementary proof, which is the one presented here in Section \ref{sec:noncollapse} \rev{and which uses just one step of the recursion and the bounded function $x\mapsto 1-e^{-tx}$, without Kesten's martingale.} For this reason, we think that
 \begin{enumerate}
-    \item The proof of \cite[Lemma 4.2]{mckenzie2026alonboppanaboundnonbacktrackingoperator} might also be simplified; for the (very simple) idea of the core argument, we refer to the paragraph after Proposition \ref{lem:noncollapse}.
-    \item But the similarity of \cite[Lemma 4.2]{mckenzie2026alonboppanaboundnonbacktrackingoperator} and our first proof indicates that the ``flow construction'' found by GPT-5.6 in both problems is probably the most natural one.
+    \item The proof of \cite[Lemma 4.2]{mckenzie2026alonboppanaboundnonbacktrackingoperator} \rev{might also be simplified}; for the (very simple) idea of the core argument, we refer to the paragraph after Proposition \ref{lem:noncollapse}.
+    \item But the similarity of \cite[Lemma 4.2]{mckenzie2026alonboppanaboundnonbacktrackingoperator} and our first proof indicates that the "flow construction" found by GPT-5.6 in both problems is probably the most natural one.
 \end{enumerate}
 
-\subsection{Extensions}
-We have two extensions in mind:
+\subsection{Extensions} We have \rev{two} extensions in mind:
 \begin{enumerate}
-    \item First, studying the spectral edge for Galton--Watson trees
-    that are more general than Poisson. For instance, when the degree
-    is $D$ and a vertex reached along an edge has the size-biased degree,
-    one can ask when the edge is located at
-    $\sqrt{\E[D(D-1)]/\E[D]}$.
-    \item Second, studying what happens when independent, identically
-    distributed real weights are added
-    to the edges of the random graph. The natural analogue of
-    \eqref{def:U} in this case is
-    \[
-      U_\eta=\eta+\sum_{o\to w}\xi_{o\to w}^2 X^+_{\eta,w},
-    \]
-    where $\xi_{o\to w}$ is the weight of the edge $o\to w$, and similarly
-    for $V_\eta$.
+    \item First, studying the \rev{spectral} edge \rev{for} Galton-Watson trees that are more general than Poisson. \rev{For instance, if the root has degree $D$ and a vertex reached along an edge has the size-biased degree distribution, one can ask when the edge is located at $\sqrt{\E[D(D-1)]/\E[D]}$.}
+    \item Second, studying what happens when iid \rev{real} weights are added to the edges of the random graph. Here, the main difference will be that the limiting tree has weights $\xi_{v\to w}$ on the edges, and thus the recursion $X_\eta = V_\eta/(r^2+U_\eta V_\eta)$ \rev{would take the same form}, but with $U_\eta = \eta + \sum_{o \to w}\xi_{o \to w}^2 X^+_{\eta,w}$ instead of \eqref{def:U}, and similarly for $V_\eta$.
 \end{enumerate}
-We leave these extensions for future work.
+We leave these extensions for future \rev{work}.
 
 \subsection{Organization of the paper}
 
-Section~\ref{sec:tree} introduces the directed Poisson--Galton--Watson
-tree and the regularized logarithmic potential. In Section~\ref{sec:recursion}
-we express its radial derivative using a recursion on the tree.
-Section~\ref{sec:edge-criterion} shows that at each continuity point $r>0$ of $F$,
-$F(r)=1$ if and only if $X_\eta(r)$ converges to zero in probability as
-$\eta\downarrow0$. For $0<r<\sqrt d$, Proposition~\ref{lem:noncollapse},
-proved in Section~\ref{sec:noncollapse}, rules out convergence to zero, giving \eqref{eq:outer-radius}.
-In Section~\ref{sec:cv-esd} we remove the regularization
-(Proposition~\ref{prop:remove}) using the singular-value estimates of \cite{sah2023limiting}.
-Finally, the comparison of two radii in Section~\ref{sec:full-support}
+Section~\ref{sec:tree} introduces \rev{the directed Poisson--Galton--Watson tree and the regularized} logarithmic potential.
+A key distributional recursion between observables on the tree is proved in Section \ref{sec:recursion}. Then, Section~\ref{sec:edge-criterion} exploits this recursion to give a criterion for the outer edge, and reduces \rev{\eqref{eq:outer-radius}} to whether \rev{the cavity message $X_\eta$} converges to zero.
+Section~\ref{sec:noncollapse} studies this convergence and closes the proof of \rev{\eqref{eq:outer-radius}}. Section~\ref{sec:cv-esd} \rev{removes the regularization in Proposition~\ref{prop:remove}}, using
+the singular-value estimates of \cite{sah2023limiting}.
+\rev{Finally, the comparison of two radii in Section~\ref{sec:full-support}
 gives the monotonicity used in Section~\ref{sec:edge-criterion} for fixed
 $\eta>0$. The uniform estimates \eqref{eq:radial-gap} and \eqref{eq:annulus-gain-cost}
-then yield \eqref{eq:no-annular-gaps} and complete the proof of Theorem~\ref{thm:main}.
+then yield \eqref{eq:no-annular-gaps} and complete the proof of Theorem~\ref{thm:main}.}
 
 \subsection{Acknowledgements and LLM disclosure}
 
-\enlargethispage{\baselineskip}
-GPT-5.6 assisted the proof development at the level of a coauthor (see also the discussion in Subsection \ref{sec:mckenzie}). The first version of this text was written entirely by the authors. The present revision was assisted by Codex.
-Theorem~\ref{thm:main} and its corollary have been formalized in Lean~4.\footnote{Lean proofs and
+GPT-5.6 assisted the proof development at the level of a coauthor (see also the discussion in Subsection \ref{sec:mckenzie}).
+\rev{The first version of this text was written entirely by the authors. The present revision was assisted by Codex.}
+\rev{Theorem~\ref{thm:main} and its corollary have been formalized in Lean~4.\footnote{\rev{Lean proofs and
 \href{https://github.com/yizhezhu093/spectral-edge-directed-er-lean/blob/main/checks/Verification.txt}{verification report}:
-\url{https://github.com/yizhezhu093/spectral-edge-directed-er-lean}.}
+\url{https://github.com/yizhezhu093/spectral-edge-directed-er-lean}.}}}
 Y.Z. was partially supported by the Simons Grant MPS-TSM-00013944 and NSF DMS-2606337. This work was carried out while S.C. was visiting the Centre de Mathématiques Appliquées at École Polytechnique and while Y.Z. was visiting the Simons Institute for the Theory of Computing during the Spectral Theory Beyond Graphs program in Fall 2026.
 
-\section{The directed tree and the logarithmic potential}\label{sec:tree}
+\section{The directed tree and \rev{the logarithmic potential}}\label{sec:tree}
 
-We introduce the limiting tree and the logarithmic potential of $\mu_{A_n}$.
+In this section, we define the objects of interest for the proof of the main theorem.
 
-\begin{definition}[Directed Poisson--Galton--Watson tree]
-We construct the tree $T$ starting from a root $o$. At each vertex $v$,
-attach $N_v^+$ new outgoing neighbors and $N_v^-$ new incoming neighbors.
-All the counts $N_v^+,N_v^-$ are independent Poisson random variables
-with mean $d$. At a non-root vertex these counts exclude the parent edge.
+\begin{definition}[PGW tree]The rooted directed Poisson--Galton--Watson tree of mean
+$d$, denoted by $(T,o)$, is defined as follows. The root has independent numbers $N_o^+,N_o^-\sim\Pois(d)$ of outgoing and incoming neighbors. After an edge has been exposed, the vertex $v$ at its
+other endpoint has, \emph{in addition to the parent edge}, a number $N_v^- \sim \Pois(d)$ of new incoming neighbors, and a number $N^+_v\sim \Pois(d)$ of outgoing neighbors; all these variables are independent.
 \end{definition}
 
-We denote by $V$ the set of vertices of $T$. When there is a directed
-edge from a vertex $u$ toward a vertex $v$, we write $u\to v$. Our
-convention for the adjacency matrix of a finite graph is
-$A_{u,v}=\mathbf{1}_{u\to v}$. We shall work with finite matrices:
-the tree enters the proof through the neighborhood of a vertex chosen
-uniformly at random.
+We \rev{denote by} $V$ the set of vertices of $T$. When there is a directed edge from a vertex $v$ toward a vertex $w$, we write $v\to w$.
+\begin{revision}
+For a finite graph, our convention for the adjacency matrix is $A_{v,w}=\mathbf1_{\{v\to w\}}$.
+We work with finite matrices throughout. The tree enters the proof through the neighborhood of a vertex chosen uniformly at random.
+\end{revision}
 
+\begin{revision}
 \subsubsection*{The logarithmic potential.}
 We use Hermitization; see, for example, \cite{bordenave2012around}.
 Let $B_n(z)=A_n-zI$ and write $s_1\ge\cdots\ge s_n$ for its
@@ -367,9 +338,12 @@ singular values. For $z$ outside the spectrum of $A_n$,
 The first equality after the definition uses the eigenvalues of
 $A_n$ with algebraic multiplicity. The second follows from
 $\det(B_n^*B_n)=|\det B_n|^2$.
+\end{revision}
 
 \subsubsection*{The regularization.}
-For $\eta>0$, put
+
+For $\eta>0$, the regularized log-potential is defined as
+\begin{revision}
 \begin{equation}\label{eq:finite-regularized}
  L_{n,\eta}(z)
  =\frac1{2n}\log\det(B_n(z)^*B_n(z)+\eta^2 I)
@@ -415,60 +389,98 @@ Small singular values govern the difference between
 close to $z$ make the integrand in \eqref{eq:det-pot} unbounded,
 so weak convergence alone does not imply that $L_n(z)$ converges to $L(z)$.
 For now we keep $\eta>0$ fixed.
+\end{revision}
 
 \section{The resolvent recursion on the tree}\label{sec:recursion}
 
-We first express the radial derivative of $\E L_{n,\eta}(z)$ in terms of
-a resolvent entry at a uniformly chosen vertex. We then compute the limit
-of the derivative using a recursion on the directed Poisson--Galton--Watson tree.
+\rev{In this section}, we uncover a distributional recursion obeyed by the root resolvent.
+\rev{We first express the radial derivative of $\E L_{n,\eta}(z)$ in terms of an entry of the resolvent of a finite matrix, and then use the recursion to compute its limit.}
 
-\subsubsection*{The Hermitized resolvent.}
-Fix $z\in\C$ with $|z|=r$ and $\eta>0$. Let $A$ be the adjacency
-matrix of a finite directed graph with vertex set $V$ and put
-$B_z=A-zI$. We introduce a copy $V'$ of $V$ and consider the Hermitian
-matrix
+We fix $z\in\C$ with radius $|z|=:r>0$.
+Let $A$ be the directed adjacency \rev{matrix of a finite graph} with $A_{u,v} = \mathbf{1}_{u\to v}$. We introduce a copy $V'$ of \rev{its vertex set} $V$, and we now consider the Hermitized \rev{matrix}
 \begin{equation}\label{eq:finite-hermitization}
- H=H(z)=\begin{pmatrix}0&B_z\\B_z^*&0\end{pmatrix}.
+ H=\rev{H(z)}= \begin{pmatrix}0&A-z\\ A^*-\bar z&0\end{pmatrix}.
 \end{equation}
-For $u\in V$, denote its copy in $V'$ by $u'$. We reserve $o$ and $o'$
-for the two copies of the root.
+\rev{Here and below $A-z$ stands for $A-zI$.}
+We will use the following trick for notations: the additional vertices in $V'$ are just copies of vertices in $V$. Each vertex of the first $V$ will be denoted with letters like $u,v,w\ldots$. The corresponding copies will be denoted with a prime, i.e. $u', v', w'$.  Thus, $u\in V \to u'\in V'$ is a bijection. We will reserve $o$ (respectively $o'$) for the root of $V$ (respectively $V'$).
 The matrix elements of $H$ are given, for any $u,v\in V$, by
 \begin{align*}&H_{u,v'} = \mathbf{1}_{u\to v} - z\mathbf{1}_{u=v},\quad H_{u',v} = \mathbf{1}_{v\to u} - \bar{z}\mathbf{1}_{u=v},\\
 &H_{u,v}=0, \quad H_{u',v'}=0.
 \end{align*}
-The Hermitized resolvent is
+We finally define the most important object of this section, the Hermitized resolvent:
 \begin{equation}
-    G_\eta(z) = (H(z) - i \eta I)^{-1}.
+    G = G_\eta(z) = (H(z) - i \eta)^{-1}.
 \end{equation}
 
-For the two diagonal blocks of $H^2+\eta^2 I$, write
+Put $B_z=A-z$ and, for $\eta>0$, define the positive self-adjoint operators
 \begin{equation}\label{eq:PQ-definition}
- Q_\eta=B_zB_z^*+\eta^2 I,\qquad P_\eta=B_z^*B_z+\eta^2 I.
+ Q_\eta(z)=B_zB_z^*+\eta^2,\qquad
+ P_\eta(z)=B_z^*B_z+\eta^2.
 \end{equation}
-
+We have a block identity for $G$, which will be used repeatedly in the sequel.
 \begin{lemma}\label{lem:blocks}
-For every $\eta>0$,
-\begin{equation}\label{eq:factorisation-G}
+    \begin{equation}\label{eq:factorisation-G}
  G_\eta(z)=
  \begin{pmatrix}
- i\eta Q_\eta^{-1}&Q_\eta^{-1}B_z\\
- P_\eta^{-1}B_z^*&i\eta P_\eta^{-1}
+ i\eta Q_\eta^{-1}&B_zP_\eta^{-1}\\
+ B_z^*Q_\eta^{-1}&i\eta P_\eta^{-1}
  \end{pmatrix}.
 \end{equation}
+\begin{revision}
 Moreover, for every $u,v\in V\cup V'$,
 \begin{equation}\label{eq:finite-resolvent-bound}
  |G_\eta(z)_{u,v}|\le\frac1\eta,\qquad
  |G_\eta(z)_{u,v}-G_\eta(w)_{u,v}|\le\frac{|z-w|}{\eta^2}.
 \end{equation}
+\end{revision}
 \end{lemma}
 \begin{proof}
+Since $H(z)$ is self-adjoint and $\eta>0$, the scalar identity
+\[
+ (t-i\eta)^{-1}=\frac{t+i\eta}{t^2+\eta^2},
+ \qquad t\in\mathbb R,
+\]
+gives $
+ G_\eta(z)
+ =(H(z)+i\eta\Id)(H(z)^2+\eta^2\Id)^{-1}$.
 Squaring the block matrix $H(z)$ yields
 \[
- (H+i\eta I)(H-i\eta I)=
- \begin{pmatrix}Q_\eta&0\\0&P_\eta\end{pmatrix}.
+ H(z)^2+\eta^2\Id
+ =
+ \begin{pmatrix}
+  B_zB_z^*+\eta^2\Id&0\\
+  0&B_z^*B_z+\eta^2\Id
+ \end{pmatrix}
+ =
+ \begin{pmatrix}
+  Q_\eta&0\\
+  0&P_\eta
+ \end{pmatrix}.
 \]
-Multiplication on the left by $\diag(Q_\eta^{-1},P_\eta^{-1})$ gives
-\eqref{eq:factorisation-G}. Since $H$ is Hermitian, for every vector $x$,
+ Consequently, block multiplication gives
+\[
+\begin{aligned}
+ G_\eta(z)
+ &=
+ \begin{pmatrix}
+  i\eta\Id&B_z\\
+  B_z^*&i\eta\Id
+ \end{pmatrix}
+ \begin{pmatrix}
+  Q_\eta^{-1}&0\\
+  0&P_\eta^{-1}
+ \end{pmatrix}=
+ \begin{pmatrix}
+  i\eta Q_\eta^{-1}&B_zP_\eta^{-1}\\
+  B_z^*Q_\eta^{-1}&i\eta P_\eta^{-1}
+ \end{pmatrix}.
+\end{aligned}
+\]
+\begin{revision}
+Since $H+i\eta\Id$ commutes with $(H^2+\eta^2\Id)^{-1}$,
+we can also multiply the two block matrices in the reverse order. Comparing the off-diagonal blocks gives
+$B_zP_\eta^{-1}=Q_\eta^{-1}B_z$ and $B_z^*Q_\eta^{-1}=P_\eta^{-1}B_z^*$.
+Since $H$ is Hermitian, for every vector $x$,
 \[
  \|(H-i\eta I)x\|^2=\|Hx\|^2+\eta^2\|x\|^2.
 \]
@@ -479,8 +491,10 @@ first to the coordinate vector at $v$, and then twice in
 \]
 Since $\|(H(w)-H(z))x\|=|z-w|\|x\|$, the resolvent identity gives
 the Lipschitz bound in \eqref{eq:finite-resolvent-bound}.
+\end{revision}
 \end{proof}
 
+\begin{revision}
 \subsubsection*{The radial derivative.}
 For $A=A_n$ write $G_{n,\eta}$ for the resolvent. Fix $v\in\C$ with $|v|=1$
 and put $z=rv$. Then
@@ -505,7 +519,8 @@ By Jacobi's formula,
  \end{aligned}
 \]
 The two trace terms are conjugates by cyclicity and $P_\eta=P_\eta^*$.
-By \eqref{eq:factorisation-G}, $P_\eta^{-1}B_n(rv)^*$ is the lower left block of $G_{n,\eta}(rv)$.
+By \eqref{eq:factorisation-G} and the identity $B_z^*Q_\eta^{-1}=P_\eta^{-1}B_z^*$,
+the lower left block of $G_{n,\eta}(rv)$ is $P_\eta^{-1}B_n(rv)^*$.
 Its $j$th diagonal entry is $G_{n,\eta}(rv)_{j',j}$, proving \eqref{eq:paired-derivative}.
 
 Choose a vertex $J$ uniformly from $\{1,\ldots,n\}$, independently of $A_n$.
@@ -525,34 +540,111 @@ Taking expectations in \eqref{eq:paired-derivative} gives
 The expectation in \eqref{eq:uniform-root} is over both $A_n$ and $J$.
 Taking $o=J$ as the root, we will approximate
 $-\operatorname{Re}(vG_{n,\eta}(rv)_{o',o})$ using only a finite neighborhood of $o$.
+\end{revision}
 
-\subsubsection*{The recursion on the tree.}
-Suppose now that the neighborhood of $o$ is a tree. In $H(z)$ the
-two copies $o,o'$ are joined by the entries $-z,-\bar z$. An edge
-$o\to w$ joins $o$ to $w'$, while an edge $y\to o$ joins $y$ to $o'$.
-Within this neighborhood, removing $o,o'$ leaves the neighbors of the
-root in different branches. In each branch we list first the
-copy attached to the parent, and second the other copy. Interchanging
-the two copies simply interchanges $z$ and $\bar z$.
+\subsubsection*{\rev{The recursion on the tree.}}
+\rev{To see where the recursion comes from, first take a finite rooted tree $T$ with one orientation for each edge. Write $H_T(z)$ and $G$ for its Hermitized matrix and resolvent.}
+From now on fix $|z|=r>0$. If $o\to w$, delete that edge and let $T_w^+$
+be the component rooted at $w$. If $y\to o$, define $T_y^-$ similarly.
+Write $G_w^+$ and $G_y^-$ for their Hermitized
+resolvents at the same $(z,\eta)$.
+Define
+\[
+ X_\eta=-iG_{o,o},\qquad
+ X_{\eta,w}^+=-i(G_w^+)_{w',w'},\qquad
+ X_{\eta,y}^-=-i(G_y^-)_{y,y},
+\]
+\rev{and put $U_\eta=\eta+\sum_{o\to w}X_{\eta,w}^+$ and $V_\eta=\eta+\sum_{y\to o}X_{\eta,y}^-$.}
 
-Here is the elementary calculation behind the recursion. If the branches
-on the two sides contribute $iX_w^+$ and $iX_y^-$ to the diagonal
-terms of the Schur complement, put
-$U=\eta+\sum_{o\to w}X_w^+$ and $V=\eta+\sum_{y\to o}X_y^-$.
-The two rows left at the root give
+Order $o,o'$ first and group the remaining coordinates by branch. Then
+\[
+ H_T(z)-i\eta\Id
+ =\begin{pmatrix}J&K\\K^*&L_{\mathrm{br}}\end{pmatrix},
+ \qquad
+ J=\begin{pmatrix}-i\eta&-z\\-\overline z&-i\eta\end{pmatrix}.
+\]
+The two rows of $K$ are indexed by $o,o'$, and its columns by all
+remaining vertices and their copies. Explicitly, for every $v\ne o$,
+\[
+ \begin{pmatrix}
+ K_{o,v}&K_{o,v'}\\
+ K_{o',v}&K_{o',v'}
+ \end{pmatrix}
+ =\begin{pmatrix}
+ 0&\mathbf1_{\{o\to v\}}\\
+ \mathbf1_{\{v\to o\}}&0
+ \end{pmatrix}.
+\]
+The block $L_{\mathrm{br}}$ is block diagonal, with one block for each
+branch $T_b$. Ordering the unprimed coordinates before the primed
+coordinates within each branch gives
+\[
+ L_{\mathrm{br}}
+ =\diag_b\!\left[
+ \begin{pmatrix}
+ -i\eta\Id&A_{T_b}-z\Id\\
+ A_{T_b}^*-\overline z\Id&-i\eta\Id
+ \end{pmatrix}
+ \right].
+\]
+In particular, all entries between distinct doubled branches are zero.
+The block corresponding to $T_b$ is $H_{T_b}(z)-i\eta\Id$, whose
+inverse has norm at most $\eta^{-1}$. Therefore
+$L_{\mathrm{br}}^{-1}$ is block diagonal with blocks $G_w^+$ and
+$G_y^-$, and $\|L_{\mathrm{br}}^{-1}\|\le\eta^{-1}$.
+
+Writing $G_{\mathrm{roots}}$ for the $2\times2$ block of $G$ indexed by
+$o,o'$, Schur's formula gives
+\[
+ G_{\mathrm{roots}}=(J-KL_{\mathrm{br}}^{-1}K^*)^{-1}.
+\]
+
+Using these entries of $K$ and the block-diagonal form of
+$L_{\mathrm{br}}^{-1}$, we obtain
+\begin{align*}
+ (KL_{\mathrm{br}}^{-1}K^*)_{o,o}
+ &=\sum_{o\to w}\sum_{o\to v}(L_{\mathrm{br}}^{-1})_{w',v'}
+ =\sum_{o\to w}(G_w^+)_{w',w'},\\
+ (KL_{\mathrm{br}}^{-1}K^*)_{o',o'}
+ &=\sum_{y\to o}\sum_{v\to o}(L_{\mathrm{br}}^{-1})_{y,v}
+ =\sum_{y\to o}(G_y^-)_{y,y},\\
+ (KL_{\mathrm{br}}^{-1}K^*)_{o,o'}
+ &=\sum_{o\to w}\sum_{y\to o}(L_{\mathrm{br}}^{-1})_{w',y}=0,\\
+ (KL_{\mathrm{br}}^{-1}K^*)_{o',o}
+ &=\sum_{y\to o}\sum_{o\to w}(L_{\mathrm{br}}^{-1})_{y,w'}=0.
+\end{align*}
+In the first two lines, only terms from the same branch survive.
+In the last two lines, an outgoing neighbor and an incoming neighbor
+belong to distinct branches, since every underlying tree edge has only
+one direction. Thus both mixed entries vanish.
+By definition,
+$(G_w^+)_{w',w'}=iX_{\eta,w}^+$ and
+$(G_y^-)_{y,y}=iX_{\eta,y}^-$.
+\rev{Thus,}
+\[
+ KL_{\mathrm{br}}^{-1}K^*
+ =\begin{pmatrix}i(U_\eta-\eta)&0\\0&i(V_\eta-\eta)\end{pmatrix}.
+\]
+The $2\times2$ matrix inversion formula therefore gives
 \begin{equation}\label{eq:root-inverse}
- \begin{pmatrix}-iU&-z\\-\bar z&-iV\end{pmatrix}^{-1}
- =\frac{1}{r^2+UV}
-   \begin{pmatrix}iV&-z\\-\bar z&iU\end{pmatrix}.
+ G_{\mathrm{roots}}
+ =\begin{pmatrix}-iU_\eta&-z\\-\overline z&-iV_\eta\end{pmatrix}^{-1}
+ =\frac1{U_\eta V_\eta+|z|^2}
+   \begin{pmatrix}iV_\eta&-z\\-\overline z&iU_\eta\end{pmatrix}.
 \end{equation}
-The first diagonal entry is $iV/(r^2+UV)$. The lower left entry is
-$-\bar z/(r^2+UV)$. Since $v\bar z=r$, its contribution to \eqref{eq:uniform-root} is
-$-\operatorname{Re}(-v\bar z/(r^2+UV))=r/(r^2+UV)$.
-Lemma~\ref{lem:cutoff} bounds the approximation error even if the
-branches meet outside the neighborhood of $o$.
+Taking its top-left entry and multiplying by $-i$ yields
+\[
+ X_\eta=-iG_{o,o}=\frac{V_\eta}{r^2+U_\eta V_\eta}.
+\]
+Empty sums are zero, so the same formulas hold when either root degree
+is zero. If the root has no neighbors, the branch correction vanishes
+and $U_\eta=V_\eta=\eta$.
 
-On the directed Poisson--Galton--Watson tree, start with $X^{(0)}=1/\eta$
-and define recursively
+\rev{Since $z=rv$ and $v\bar z=r$, the lower left entry in \eqref{eq:root-inverse} contributes $r/(r^2+U_\eta V_\eta)$ to \eqref{eq:uniform-root}.}
+\rev{In a finite graph only a neighborhood of the root need be a tree. Lemma~\ref{lem:cutoff} below bounds the error from branches that meet outside this neighborhood.}
+
+\begin{revision}
+On the directed Poisson--Galton--Watson tree we now \emph{define} the messages by the recursion, without taking an inverse on the infinite tree. In each branch we list first the copy attached to the parent, and second the other copy. Interchanging the two copies interchanges $z$ and $\bar z$ but leaves $r$ unchanged. Start with $X^{(0)}=1/\eta$ and put
 \begin{equation}\label{eq:finite-message}
  U^{(m)}=\eta+\sum_{o\to w}X_w^{(m),+},\qquad
  V^{(m)}=\eta+\sum_{y\to o}X_y^{(m),-},\qquad
@@ -563,10 +655,11 @@ branches of the root. In a branch the parent edge is omitted, and the
 first sum is always taken on the side of the first copy. This convention
 does not change the offspring law: the numbers of new neighbors on the
 two sides are independent Poisson random variables with mean $d$.
+\end{revision}
 
 \begin{proposition}\label{prop:recursion}
-Let $r,\eta>0$. Almost surely, $X^{(m)}$ converges to a random
-variable $X_\eta=X_\eta(r)$ satisfying $0<X_\eta\le\eta^{-1}$.
+\rev{Let $r,\eta>0$. Almost surely, $X^{(m)}$ converges to a random
+variable $X_\eta=X_\eta(r)$ satisfying $0<X_\eta\le\eta^{-1}$.}
 Conditional on the root degrees, the branch messages are independent
 copies of $X_\eta$, with a law not depending on these degrees.
 Consequently the variables
@@ -574,13 +667,14 @@ Consequently the variables
  U_\eta&=\eta+\sum_{o\to w}X_{\eta,w}^+,\label{def:U}\\
  V_\eta&=\eta+\sum_{y\to o}X_{\eta,y}^-\label{def:V}
 \end{align}
-are independent and identically distributed. They satisfy the
-pathwise identity
+are independent and identically distributed, each \rev{equal in law to $\eta$ plus} a compound Poisson
+sum with parameter $d$. They satisfy the pathwise identity
 \begin{equation}\label{eq:representation_of_X}
  X_\eta=\frac{V_\eta}{r^2+U_\eta V_\eta}.
 \end{equation}
 \end{proposition}
 
+\begin{revision}
 \begin{proof}
 The bounds $0<X^{(m)}\le1/\eta$ follow by induction. We compare
 two iterations on the same tree, taking logarithms.
@@ -636,7 +730,7 @@ $\eta^2/(\eta^2+Kk)\ge\eta^2/((\eta^2+K)k)$.
 The right hand side tends to zero. The logarithms therefore have a
 finite limit. The same argument applies in every branch. Passing to
 the limit in the finite sums proves \eqref{eq:representation_of_X};
-independence follows from the construction of the tree.
+the claimed independence follows from the construction of the tree.
 \end{proof}
 
 \subsubsection*{The neighborhood of a uniform vertex.}
@@ -759,12 +853,18 @@ Choose $a=\eta|y+\bar z/(r^2+UV)|$. The modulus is at most
 $2t\sqrt D/\eta^2$. Since $v\bar z=r$ and $U,V$ here are
 $U^{(m)},V^{(m)}$, taking real parts proves \eqref{eq:cutoff}.
 \end{proof}
+\end{revision}
 
+\begin{revision}
 \subsubsection*{From the root to the logarithmic potential.}
 For $r>0$ define
+\end{revision}
 \begin{equation}\label{eq:radial-cdf}
- F_\eta(r)=\E\!\left[\frac{r^2}{r^2+U_\eta V_\eta}\right].
+ F_\eta(r)
+ \rev{\mathrel{:=}}\E\left[\frac{r^2}{r^2+U_\eta V_\eta}\right]
+ =1-\E\left[\frac{U_\eta V_\eta}{r^2+U_\eta V_\eta}\right].
 \end{equation}
+\begin{revision}
 We now relate $F_\eta$ to the function $L_\eta$ in \eqref{eq:upper-potential}.
 Both $U_\eta$ and $V_\eta$ in \eqref{eq:radial-cdf} depend on $r$.
 
@@ -826,18 +926,18 @@ Adding $\E L_{n,\eta}(0)$ back and taking the upper limit gives
 The right hand side depends only on $r$, so $L_\eta$ is radial.
 Differentiating in $r$ gives \eqref{eq:green-radial}.
 \end{proof}
+\end{revision}
 
 \section{The edge criterion}\label{sec:edge-criterion}
 
-\subsubsection*{The radial distribution function.}
-
-Recall that the mass of the closed disk of radius $r$ is
+We \rev{recall the} cumulative radial distribution \rev{function}
 \[
- F(r)=\mu_d(\overline D(0,r)).
+F(r) = \mu_d(\{z:|z|\le r\}).
 \]
-We show that $F_\eta(r)$ in \eqref{eq:radial-cdf} converges to $F(r)$ at each
-continuity point $r>0$ of $F$. We first study $F_\eta$ for fixed $\eta>0$.
+\rev{We show that $F_\eta(r)$ in \eqref{eq:radial-cdf} converges to $F(r)$ at each
+continuity point $r>0$ of $F$. We first study $F_\eta$ for fixed $\eta>0$.}
 
+\begin{revision}
 \begin{lemma}\label{lem:mono}
 For each $\eta>0$, the function $F_\eta$ is strictly increasing on
 $(0,\infty)$.
@@ -969,25 +1069,19 @@ The radii satisfying \eqref{eq:circular-average} are dense since every open
 annulus has positive area. Letting $a,b\uparrow r$ and $c,e\downarrow r$
 and using continuity of $F$ at $r$ gives \eqref{eq:cdf-limit}.
 \end{proof}
+\end{revision}
 
-\subsubsection*{The criterion.}
+Equipped with this representation, we can now better understand the support of the measure $\mu_d$ in terms of the limiting distribution of $X_\eta$.
 
-At a continuity point $r>0$ of $F$, \eqref{eq:radial-cdf} and \eqref{eq:cdf-limit}
-give
-\[
- 1-F(r)=\lim_{\eta\downarrow0}
- \E\!\left[\frac{U_\eta V_\eta}{r^2+U_\eta V_\eta}\right].
-\]
-
-\begin{theorem}\label{thm:criterion}
-Let $r>0$ be a continuity point of $F$. Then
-\begin{equation}\label{eq:main-equivalence}
- F(r)=1\quad\Longleftrightarrow\quad
- X_\eta(r)\xrightarrow[\eta\downarrow0]{\Prob}0.
+\begin{theorem}\label{thm:criterion}At \rev{every} continuity point $r\rev{>0}$ of $F$, we have the equivalence
+    \begin{equation}
+    \label{eq:main-equivalence}
+    F(r)=1 \quad \Longleftrightarrow \quad X_\eta\rev{(r)}\xrightarrow[]{} 0 \text{ in probability as $\eta\downarrow0$}.
 \end{equation}
 \end{theorem}
 
-\begin{proof}
+\begin{proof}Let us start \rev{with} an important fact, namely that if $X_\eta$ goes to zero in probability, then so do $U_\eta, V_\eta$, and vice-versa.
+\begin{revision}
 At this fixed radius, we use the same bounded function to test the
 message $X_\eta$ and the two sums $U_\eta,V_\eta$. For $t>0$ put
 \begin{equation}\label{eq:laplace-test}
@@ -1046,19 +1140,19 @@ In particular, $U_\eta,V_\eta\to0$ in probability, since
 $\psi_1(\delta)\Prob(U_\eta\ge\delta)\le y_\eta(1)$ and the two
 sums have the same law. The upper bound in
 \eqref{eq:laplace-radial} and \eqref{eq:cdf-limit} give $F(r)=1$.
+\end{revision}
 \end{proof}
 
-By Theorem~\ref{thm:criterion}, to prove \eqref{eq:target-tail} at continuity points
-of $F$ it remains to rule out convergence of $X_\eta$ to zero in probability.
-
+Thanks to this \rev{criterion}, \rev{to prove \eqref{eq:target-tail}} we only have to study the convergence in probability of $X_\eta$. This is done in the next Proposition, which is the crucial argument of this paper.
 \begin{proposition}\label{lem:noncollapse}
-For every $0<r<\sqrt d$, the message $X_\eta(r)$ does not converge
-to zero in probability as $\eta\downarrow0$.
+$X_\eta$ does not converge in probability to zero when $\eta \downarrow 0$ if $\rev{0<}|z|=r<\sqrt{d}$.
 \end{proposition}
 
-The idea of the proof comes from \eqref{eq:representation_of_X}.
-Suppose that $X_\eta\to0$ in probability. As in the proof of
-Theorem~\ref{thm:criterion}, $U_\eta,V_\eta\to0$ in probability. Hence
+Let us give an informal exposition of the proof. The entry point is the representation
+$$X_\eta = \frac{V_\eta}{r^2+U_\eta V_\eta}.$$
+Let us suppose that $X_\eta \to 0$ in probability. We saw earlier that this implies that $U_\eta \to 0$ in probability when $\eta \to 0$.
+\rev{By the same argument, $V_\eta\to0$ in probability. Hence}
+\begin{revision}
 \[
  \frac{X_\eta}{V_\eta/r^2}
  =\left(1+\frac{U_\eta V_\eta}{r^2}\right)^{-1}
@@ -1066,7 +1160,9 @@ Theorem~\ref{thm:criterion}, $U_\eta,V_\eta\to0$ in probability. Hence
 \]
 Since the ratio lies in $[0,1]$, its expectation would also tend to one.
 The ratio of the expectations, however, stays bounded away from one.
-To see why, let $N$ be the number of incoming neighbors of the root.
+\end{revision}
+Now, by definition, $V_\eta=\eta+\sum_{j=1}^N X^-_{\eta,j}$, where the $X_{\eta,j}^-$ are iid copies of $X_\eta$ and $N$ is a Poisson random variable with mean $d$.
+\begin{revision}
 By Proposition~\ref{prop:recursion} and \eqref{def:V},
 $\E[V_\eta\mid N]=\eta+N\E X_\eta$. Since $\E N=d$, we obtain
 \[
@@ -1078,15 +1174,12 @@ There is no contradiction: the expectation of a ratio need not equal the
 ratio of the expectations. In Section~\ref{sec:noncollapse} we instead apply
 the bounded function $\psi_t$ in \eqref{eq:laplace-test} to the messages
 before taking expectations.
+\end{revision}
 
-\begin{proof}[Proof of the outer-radius assertion in Theorem~\ref{thm:main}]
-Fix $0\le r<\sqrt d$. Theorem~\ref{thm:criterion} applies only at continuity
-points of $F$, but $r$ need not be one. Since $F$ is nondecreasing, it
-has at most countably many discontinuities. Choose a continuity point
-$s\in(r,\sqrt d)$. By Proposition~\ref{lem:noncollapse}, $X_\eta(s)$ does
-not converge to zero in probability. Applying \eqref{eq:main-equivalence}
-at $s$ gives $F(s)<1$. Hence $F(r)\le F(s)<1$, proving \eqref{eq:target-tail}.
+\begin{proof}[Proof of \rev{the outer-radius assertion in} Theorem~\ref{thm:main}]
+    In the equivalence \eqref{eq:main-equivalence}, the restriction on $r$ being a continuity point for $F$ is only apparent. Indeed, $F$ is \rev{a nondecreasing} and measurable function, and thus only has a countable number of discontinuities. For any $\rev{0\le}r<\sqrt{d}$, one can always find a continuity point $s \in (r,\sqrt{d})$ for which the preceding Proposition shows that $X_{\eta}\rev{(s)}$ does not go to zero in probability, and thus $F(r)\leqslant F(s)<1$.
 
+\begin{revision}
 More explicitly, let $|z|=\sqrt d$ and $\varepsilon>0$. Take
 $r=\max\{0,\sqrt d-\varepsilon/2\}$. Since $F(r)<1$, the compact
 annulus $r\le|w|\le\sqrt d+1$ has positive mass and contains a point
@@ -1095,32 +1188,35 @@ $\sqrt d$. By Proposition~\ref{prop:cdf}, we may rotate the point toward $z$
 without leaving the support. Its distance to $z$ is then at most
 $\varepsilon/2$. Since $\varepsilon>0$ was arbitrary, $z$ belongs to the
 support, proving \eqref{eq:outer-radius}.
+\end{revision}
 \end{proof}
 
-\section{Proof of the non-degeneracy of the cavity message \texorpdfstring{$X_\eta$}{X}}\label{sec:noncollapse}
+\section{Proof of the \rev{non-degeneracy} of the cavity message \texorpdfstring{$X_\eta$}{X}}\label{sec:noncollapse}
 
-\begin{proof}[Proof of Proposition~\ref{lem:noncollapse}]
-Fix $0<r<\sqrt d$. We shall prove the following stronger statement:
+We now prove Proposition \ref{lem:noncollapse}.
+Fix $z\in\C$ with $0<|z|=r<\sqrt d$. We will prove the following stronger statement:
 \begin{equation}\label{eq:prop-target-0}
  \text{there exist }\delta,\beta,\eta_0>0\text{ such that }
  \Prob(X_\eta\ge\delta)\ge\beta
  \quad\text{for all }0<\eta<\eta_0.
 \end{equation}
-Since $d>1$ and $r^2<d$, we may choose $\alpha$ such that
+We start by choosing a number $\alpha$ satisfying
 \[
- d^{-1}<\alpha<\min\{1,r^{-2}\}.
-\]
-The key observation is that on the event $\{U_\eta\le1-\alpha r^2\}$,
+ d^{-1}<\alpha<\min\{1,r^{-2}\}.\]
+ This is possible because $r^2<d$ and $1<d$.
+The key observation of the proof is the following fact: on the event $\{U_\eta\le1-\alpha r^2\}$, we have
 \begin{equation}\label{eq:capped-message}
  X_\eta \ge\min\{1,\alpha V_\eta\}.
 \end{equation}
-By \eqref{eq:representation_of_X}, $X_\eta=V_\eta/(r^2+U_\eta V_\eta)$.
-If $V_\eta\le1/\alpha$, the denominator is at most
+To see this, recall that $X_\eta=\frac{V_\eta}{r^2+U_\eta V_\eta}$. If $V_\eta\le1/\alpha$, the denominator is at most
 $r^2+(1-\alpha r^2)/\alpha=1/\alpha$ and thus $X_\eta \ge \alpha V_\eta$.
-If $V_\eta\ge1/\alpha$, then
-$r^2+U_\eta V_\eta\le r^2+(1-\alpha r^2)V_\eta\le V_\eta$,
-so $X_\eta\ge1$.
+If $V_\eta\ge1/\alpha$, then $X_\eta \geq \alpha^{-1}/(r^2+(1-\alpha r^2)\alpha^{-1})=1$, because the function
+$v \mapsto v/(r^2+(1-\alpha r^2)v)$ is increasing.
 
+Write $V_\eta=\eta+\sum_{j=1}^N X^-_{\eta,j}$, where
+$N\sim\Pois(d)$ and the $X^-_{\eta,j}$ (\rev{which} represent the incoming branch messages) are iid copies of $X_\eta$, and are all independent
+of $U_\eta$ thanks to Proposition~\ref{prop:recursion}.
+\begin{revision}
 To take expectations in \eqref{eq:capped-message}, we use the function
 $\psi_t$ in \eqref{eq:laplace-test}. Choose
 \[
@@ -1185,29 +1281,33 @@ and $\psi_\tau(x)\le\min\{1,\tau x\}$ imply
  =\beta+\Prob(X_\eta\ge\delta).
 \]
 The lower bound $\Prob(X_\eta\ge\delta)\ge\beta$ proves \eqref{eq:prop-target-0}.
-\end{proof}
+\end{revision}
 
-\section{Convergence of the empirical spectral measure and logarithmic potentials}\label{sec:cv-esd}
-
+\section{Convergence of the empirical spectral measure}\label{sec:cv-esd}
+Theorem~1.1 of \cite{sah2023limiting} states that the empirical spectral
+measure converges in probability to a deterministic measure.
+\begin{revision}
 To prove Proposition~\ref{prop:remove}, we must control two contributions
 to \eqref{eq:det-pot}: the small singular values of $A_n-zI$ and the
 eigenvalues of $A_n$ close to $z$. For the latter, we first test weak
 convergence against a bounded continuous function and then remove
 the upper cutoff on the logarithm.
+\end{revision}
 
-\subsubsection*{The small singular values.}
+\subsubsection*{\rev{The small singular values.}}
+\begin{revision}
 Let $s_1\ge\cdots\ge s_n$ be the singular values of $A_n-zI$. We may
 exclude the countable set of eigenvalues of all finite zero-one
-matrices, so that all $s_j$ are positive. We use the following
-consequence of the singular-value estimates of Sah, Sahasrabudhe,
-and Sawhney: for almost every $z\in\C$ and every $\varepsilon>0$,
+matrices, so that all $s_j$ are positive.
+\end{revision}
+The most difficult estimate is for the \rev{lower tail}:
 \begin{equation}\label{eq:small-log-external-input}
  \lim_{R\to\infty}\limsup_{n\to\infty}
- \Prob\left(\frac1n\sum_{s_j<e^{-R}}|\log s_j|>\varepsilon\right)=0.
+\rev{\Prob\left(\frac1n\sum_{s_j<e^{-R}}|\log s_j|>\varepsilon\right)=0,}
 \end{equation}
-The bound \eqref{eq:small-log-external-input} is the small singular value
-part of the logarithmic uniform integrability estimate in
-\cite[Section~15, proof of Theorem~1.1]{sah2023limiting}.
+for Lebesgue-almost every $z$ and every $\varepsilon>0$.
+This estimate was proved in \rev{\cite[Section~15, proof of Theorem~1.1]{sah2023limiting}}.
+\begin{revision}
 For $R\ge1$, $\delta>0$ and $0<\eta\le\min\{1/2,\delta e^{-R}\}$,
 the regularization error satisfies
 \begin{equation}\label{eq:regularization-cost}
@@ -1334,8 +1434,10 @@ Taking the upper limit and using the lower bound gives
 \]
 Letting $\delta\downarrow0$ proves \eqref{eq:potential-limit}.
 \end{proof}
+\end{revision}
 
-\section{The full support of the limiting measure}\label{sec:full-support}
+\begin{revision}
+\section{\rev{The full support of the limiting measure}}\label{sec:full-support}
 
 \subsubsection*{Idea of the proof.}\label{sec:support-idea}
 
@@ -2074,8 +2176,40 @@ of the proof now give, for the same range of $\eta$,
 The bounds on $\E X_\eta^\alpha$ and $\E p_o^{-\alpha}$ are independent
 of $\eta$, proving \eqref{eq:small-positive-moment}.
 \end{proof}
+\end{revision}
 
+\newpage
+
+{\footnotesize
+% The original and revised .bbl files were compared by citation key.
+% Mark only new entries and those whose printed bibliographic data changed.
+\ifshowchanges
+  \newcommand{\changedreference}[1]{\expandafter\def\csname revised:#1\endcsname{}}
+  \changedreference{belinschi2021outlier}
+  \changedreference{bordenave2022convergence}
+  \changedreference{bordenave2018nonbacktracking}
+  \changedreference{chen2026new}
+  \changedreference{friedman2008proof}
+  \changedreference{he2026orientedkestenmckaylawrandom}
+  \changedreference{huang2024ramanujan}
+  \changedreference{mckenzie2026alonboppanaboundnonbacktrackingoperator}
+  \changedreference{nilli1991second}
+  \changedreference{sah2023limiting}
+  \changedreference{VontobelBethePermanent}
+  \let\originalbibitem\bibitem
+  \renewcommand{\bibitem}[1]{%
+    \par
+    \ifcsname revised:#1\endcsname
+      \revisioncolor
+    \else
+      \normalcolor\hypersetup{urlcolor=UrlPurple,linkcolor=LinkBlue,citecolor=CiteGreen}%
+    \fi
+    \originalbibitem{#1}}
+\fi
 \bibliographystyle{plain}
 \bibliography{refs}
+}
+
+\hrulefill
 
 \end{document}
