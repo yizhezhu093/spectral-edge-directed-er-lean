@@ -96,3 +96,18 @@ The statement and equation indexes refer to the clean PDF.
 
 SHA256  manuscript/main3.tex  098746a5cf2044c47c215747b509ed153c55e0ec21f8b5a967c4ac4467e07a96
 SHA256  manuscript/spectral-edge.pdf  5c0c94fbe6186abc64971f331399794d5afc74916593fc4d6aa337b26dab1b04
+
+Manuscript revision: changes relative to arXiv:2609.18369v1 in blue (2026-12-30)
+
+The preceding pair of hashes refers to the clean copy at cdc9481.
+The only TeX change is to enable \showchangestrue. Lean sources,
+toolchain and dependency pins are unchanged. No new Lean run is claimed.
+
+Both local builds used the latexmk command above and rendered identically
+on all 26 pages (pdftoppm -scale-to 890 -png). The extracted text matches
+the clean copy apart from whitespace and the automatic date. All 277
+internal PDF links resolve, and all 66 page links in lean/ProofMap.md
+and lean/Equations.md agree with the corresponding PDF destinations.
+
+SHA256  manuscript/main3.tex  088742cef987cc83dcf98b52219f5fa997c1464367c45f27f438030dd6acc5e9
+SHA256  manuscript/spectral-edge.pdf  37b963dd2caaa6459e064ea3591f320672acda5e54f6a271613f6d4d1f856591
